@@ -23,3 +23,7 @@ solicitudes, páginas SEO por servicio (`servicio-*.html`) y materia fuerte
 ```bash
 cd /opt/tutorias-universitarias && git pull && tutorias actualizar
 ```
+
+
+## Responsive, carruseles y subdominios
+Diseño responsive con carruseles táctiles (botones y puntos), contraste automático claro/oscuro según el sistema y estructura preparada para subdominios. Ver `deploy/SUBDOMINIOS.md`.
