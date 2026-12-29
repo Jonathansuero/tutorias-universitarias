@@ -8,19 +8,38 @@
 <body data-pagina="solicitud">
 <main>
 <section id="solicitud"><h2>Solicita tu trabajo<span class="r">.</span></h2>
-<p class="sub">Completa el formulario: recibes un código de seguimiento y un resumen listo para WhatsApp.</p>
+<p class="sub">Tres pasos cortos: tu trabajo, tus archivos y tus datos. Recibes código de seguimiento y resumen para WhatsApp.</p>
+<p class="badge"><i class="dot g-bg"></i> <span id="disp"></span></p>
+<div class="pasos-form" id="pasosForm"><span class="activo">1 · Tu trabajo</span><span>2 · Archivos</span><span>3 · Tus datos</span></div>
 <form id="form" class="card" novalidate>
-<label>Nombre<input name="nombre" required minlength="2" placeholder="Tu nombre"></label>
-<label>Contacto (WhatsApp o correo)<input name="contacto" required placeholder="Ej.: 809-000-0000"></label>
+<fieldset class="activo" data-paso="0">
 <label>Tipo de trabajo<select name="servicio" id="fServicio"></select></label>
 <label>Materia<input name="materia" id="fMateria" required placeholder="Ej.: Cálculo, Derecho…"></label>
 <label>Nivel<select name="nivel"><option>Universitario</option><option>Postgrado</option><option>Maestría</option><option>Secundaria</option><option>Otro</option></select></label>
-<label>Urgencia<select name="urgencia"><option>Normal (más de 48 horas)</option><option>Prioritaria (24 a 48 horas)</option><option>Urgente (hoy / menos de 24 horas)</option></select></label>
+<label>Urgencia<select name="urgencia" id="fUrgencia"><option>Normal (más de 48 horas)</option><option>Prioritaria (24 a 48 horas)</option><option>Urgente (hoy / menos de 24 horas)</option></select></label>
 <label>Fecha de entrega<input type="date" name="fecha"></label>
 <label>Estimado del cotizador<input name="estimado" id="fEstimado" readonly placeholder="Opcional: usa el cotizador"></label>
-<label>Descripción<textarea name="descripcion" rows="4" required minlength="10" placeholder="Cuéntanos qué necesitas: cantidad, formato, rúbrica…"></textarea></label>
-<div class="row"><button class="btn solid-g" type="submit">Enviar solicitud</button>
-<button class="btn outline-g" type="button" id="btnWhats">Enviar por WhatsApp</button></div>
+<p class="sub ancho" id="fechaEst"></p>
+<div class="row"><button class="btn solid-g" type="button" data-next>Continuar →</button></div>
+</fieldset>
+<fieldset data-paso="1">
+<label class="ancho">Descripción<textarea name="descripcion" rows="4" required minlength="10" placeholder="Cuéntanos qué necesitas: cantidad, formato, rúbrica…"></textarea></label>
+<div class="archivos ancho"><strong>Adjunta tu rúbrica o asignación</strong>
+<p class="sub">PDF, Word, Excel, PowerPoint, imágenes o ZIP · máximo 5 archivos de 10 MB. Quedan registrados en tu resumen para enviarlos por WhatsApp.</p>
+<input type="file" id="fArchivos" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.zip">
+<ul id="listaArchivos"></ul><p id="archMsg" role="status"></p></div>
+<div class="row"><button class="btn outline-b" type="button" data-prev>← Atrás</button>
+<button class="btn solid-g" type="button" data-next>Continuar →</button></div>
+</fieldset>
+<fieldset data-paso="2">
+<label>Nombre<input name="nombre" required minlength="2" placeholder="Tu nombre"></label>
+<label>Contacto (WhatsApp o correo)<input name="contacto" required placeholder="Ej.: 809-000-0000"></label>
+<p class="sub ancho" id="resumenFinal"></p>
+<div class="row"><button class="btn outline-b" type="button" data-prev>← Atrás</button>
+<button class="btn solid-g" type="submit">Enviar solicitud</button>
+<button class="btn outline-g" type="button" id="btnWhats">Enviar por WhatsApp</button>
+<a class="btn outline-y" id="btnPago" target="_blank" rel="noopener" hidden>Pagar en línea</a></div>
+</fieldset>
 <p id="formMsg" role="status"></p></form></section>
 </main>
 <footer></footer>

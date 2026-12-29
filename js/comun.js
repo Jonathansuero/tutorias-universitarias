@@ -1,9 +1,16 @@
 // Edita con tu número real de WhatsApp (código de país + número, sin + ni espacios)
-const WHATSAPP_NUMBER = "18090000000";
+const WHATSAPP_NUMBER = "18090000000"; // EDITABLE: número real
+const PAYMENT_LINK = ""; // EDITABLE: enlace de pago (PayPal, Mercado Pago, etc.). Vacío = se coordina por WhatsApp
+function waLink(msg){return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;}
+function fechaEstimada(urgencia){const dias=/Urgente/.test(urgencia||"")?1:/Prioritaria/.test(urgencia||"")?2:4;
+ const f=new Date();f.setDate(f.getDate()+dias);
+ return f.toLocaleDateString("es-DO",{weekday:"long",day:"numeric",month:"long"});}
+function disponibilidad(){const h=new Date().getHours();
+ return h>=7&&h<23?"Atendiendo ahora: respuesta el mismo día":"Fuera de horario: déjanos tu mensaje y respondemos temprano";}
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const PAGINA = document.body.dataset.pagina || "inicio";
-const MENU = [["inicio","index.html","Inicio"],["servicios","servicios.html","Servicios"],["materias","materias.html","Materias"],["cotizador","cotizador.html","Cotizador"],["ejemplos","ejemplos.html","Ejemplos"],["seguimiento","seguimiento.html","Seguimiento"],["faq","index.html#faq","Preguntas"]];
+const MENU = [["inicio","index.html","Inicio"],["servicios","servicios.html","Servicios"],["materias","materias.html","Materias"],["cotizador","cotizador.html","Cotizador"],["ejemplos","ejemplos.html","Ejemplos"],["seguimiento","seguimiento.html","Seguimiento"],["confianza","confianza.html","Confianza"],["guias","guias.html","Guías"],["faq","index.html#faq","Preguntas"]];
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="navbar">
 <a class="brand" href="index.html"><img src="assets/logo.svg" width="48" height="48" alt="Logo Tutorías Universitarias"><span>Tutorías <strong class="y">Universitarias</strong></span></a>
@@ -34,3 +41,14 @@ function guardarSolicitud(d){const lista=JSON.parse(localStorage.getItem("tu-sol
  const codigo="TU-"+Math.random().toString(36).slice(2,7).toUpperCase();
  lista.push({...d,codigo,estado:"Recibida",creada:new Date().toISOString()});
  localStorage.setItem("tu-solicitudes",JSON.stringify(lista));return codigo;}
+
+// Botón flotante de WhatsApp con mensaje según la página
+const WA_MSGS={inicio:"¡Hola! Quiero cotizar un trabajo universitario.",servicios:"¡Hola! Quiero información de un servicio.",
+materias:"¡Hola! Necesito ayuda con una materia.",cotizador:"¡Hola! Quiero confirmar mi cotización.",
+ejemplos:"¡Hola! Quiero un trabajo parecido a los ejemplos.",confianza:"¡Hola! Quiero un presupuesto sin compromiso.",
+guias:"¡Hola! Leí una guía y quiero ayuda con mi trabajo.",solicitud:"¡Hola! Quiero enviar mi asignación para cotizar.",
+seguimiento:"¡Hola! Quiero consultar el estado de mi solicitud.",panel:"¡Hola! Necesito ayuda."};
+document.body.insertAdjacentHTML("beforeend",
+ `<a id="waFlotante" href="${waLink(WA_MSGS[PAGINA]||WA_MSGS.inicio)}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+ <svg viewBox="0 0 32 32" width="30" height="30" fill="#111"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L4.6 29l7.3-1.9c1.2.6 2.6 1 4.1 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.8-.1l2.7 1.3c.3.2.6.3.6.5 0 .1 0 .7-.3 1.4z"/></svg>
+ <span>Cotiza por WhatsApp</span></a>`);

@@ -1,29 +1,25 @@
-# Tutorías Universitarias — versión final fusionada
+# Tutorías Universitarias
 
-Página interactiva (HTML, CSS, JS y Python) de expertos en tareas, prácticas,
+Página interactiva (HTML, CSS, JS y Python): expertos en tareas, prácticas,
 exámenes, tesis, monográficos y todo tipo de trabajo universitario.
 
-## Cómo correrla
-
+## Correr local
 ```bash
-python app.py
+python app.py   # http://localhost:8000
 ```
 
-Abre http://localhost:8000 — solo usa la librería estándar de Python, sin instalar nada.
-El formulario guarda las solicitudes en `solicitudes.json` (POST /api/solicitudes).
+## Configurar antes de publicar (js/comun.js)
+- `WHATSAPP_NUMBER`: número real (código de país + número, sin + ni espacios).
+- `PAYMENT_LINK`: enlace de pago en línea (opcional; vacío = se coordina por WhatsApp).
+- Precios base del cotizador: `base` en `js/datos.js`.
 
-También puedes abrir `index.html` directo en el navegador; en ese caso usa el
-botón de WhatsApp para enviar la solicitud.
+## Páginas
+Inicio, Servicios, Materias, Cotizador, Ejemplos, Solicitud (3 pasos + archivos),
+Seguimiento, Confianza, Guías (APA 7, monográfico, tesis), Panel local de
+solicitudes, páginas SEO por servicio (`servicio-*.html`) y materia fuerte
+(`materia-*.html`), `sitemap.xml` y `robots.txt`.
 
-## Antes de publicar
-
-Edita `WHATSAPP_NUMBER` en `js/app.js` con tu número real
-(código de país + número, sin + ni espacios).
-
-## Estructura
-
-- `index.html` — hero, confianza, servicios, materias, metodología, quiz, FAQ, solicitud y footer
-- `css/styles.css` — fondo negro, colores amarillo/azul/verde/rojo del logo, pastillas con borde de color
-- `js/app.js` — servicios, materias, quiz, FAQ, formulario y envío por WhatsApp
-- `app.py` — servidor Python (librería estándar) + API de solicitudes
-- `assets/logo.svg` / `assets/logo-original.jpg` — logo
+## Publicar en el VPS
+```bash
+cd /opt/tutorias-universitarias && git pull && tutorias actualizar
+```

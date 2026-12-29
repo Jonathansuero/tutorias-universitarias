@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tutorías Universitarias | Tareas, Prácticas, Exámenes, Tesis y Monográficos</title>
 <meta name="description" content="Expertos en tareas, prácticas, exámenes, tesis, monográficos y todo tipo de trabajo universitario.">
-<link rel="icon" href="assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:title" content="Tutorías Universitarias"><meta property="og:description" content="Expertos en tareas, prácticas, exámenes, tesis y monográficos."><meta property="og:image" content="https://tutoriasuniversitarias.com/assets/logo.svg"><link rel="icon" href="assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css"></head>
 <body data-pagina="inicio">
@@ -13,6 +13,7 @@
 <span class="badge"><i class="dot g-bg"></i> Asesoría y desarrollo académico universitario</span>
 <h1>Expertos en <span class="y">tareas</span>, <span class="b">prácticas</span>, <span class="r">exámenes</span>, <span class="g">tesis</span> y monográficos.</h1>
 <p>En <strong>Tutorías Universitarias</strong> acompañamos a estudiantes de grado y postgrado en todo tipo de trabajo universitario, con rigor metodológico, originalidad y entrega puntual.</p>
+<p class="badge"><i class="dot g-bg"></i> <span id="disp"></span></p>
 <div class="row"><a class="btn solid-g" href="cotizador.html">Cotizar mi trabajo</a><a class="btn outline-b" href="servicios.html">Ver servicios</a></div>
 </div>
 <div class="hero-card"><img src="assets/logo.svg" alt="Logo Tutorías Universitarias"><h3>Tutorías Universitarias</h3><p>Grado · Postgrado · Maestría</p></div>
@@ -45,6 +46,11 @@
 <section><h2>Ponte a prueba<span class="y">!</span></h2><p class="sub">Quiz rápido con retroalimentación inmediata. Más en <a href="ejemplos.html">Ejemplos</a>.</p>
 <article class="card"><p id="quizQ"></p><div class="pills" id="quizOpts"></div><p id="quizMsg"></p>
 <button class="btn outline-b" id="quizNext">Siguiente</button> <span id="quizScore"></span></article></section>
+
+<section id="confianza"><p class="eyebrow g">CONFIANZA</p><h2>Presupuesto sin compromiso<span class="y">.</span></h2>
+<p class="sub">Precio cerrado antes de empezar, correcciones si tu docente pide ajustes, confidencialidad total y acompañamiento 1:1. Si el error fue nuestro frente a la rúbrica, la corrección va por nuestra cuenta.</p>
+<div class="row"><a class="btn outline-g" href="confianza.html">Cómo cuidamos tu trabajo</a>
+<a class="btn outline-y" href="guias.html">Guías gratuitas</a></div></section>
 <section id="faq"><h2>Preguntas frecuentes<span class="b">?</span></h2><div id="faqList"></div></section>
 <section class="reveal"><h2>¿Listo para empezar<span class="r">?</span></h2>
 <p class="sub">Cotiza en segundos, explora materias o envía tu solicitud con código de seguimiento.</p>
@@ -53,4 +59,4 @@
 <a class="btn outline-b" href="seguimiento.html">Seguir mi solicitud</a></div></section>
 </main>
 <footer></footer>
-<script src="js/datos.js"></script><script src="js/comun.js"></script><script src="js/app.js"></script></body></html>
+<script src="js/datos.js"></script><script src="js/comun.js"></script><script src="js/app.js"></script><script>$("#disp").textContent=disponibilidad();</script></body></html>
