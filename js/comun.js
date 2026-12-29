@@ -1,5 +1,24 @@
 // Común a todas las páginas: tema, carrusel y botón de WhatsApp. El menú y el pie están en cada HTML,
 // para que los lean también los buscadores que no ejecutan JavaScript.
+// Google Analytics 4 (G-CDF3H3D8Q1) en todas las páginas + eventos clave
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag("js", new Date());
+gtag("config", "G-CDF3H3D8Q1");
+const gaScript = document.createElement("script");
+gaScript.async = true;
+gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-CDF3H3D8Q1";
+document.head.appendChild(gaScript);
+// Clic en cualquier enlace de WhatsApp
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]');
+  if (a) gtag("event", "whatsapp_click", { page_path: location.pathname, link_text: (a.textContent || "").trim().slice(0, 80) });
+});
+// Envío del formulario de solicitud (sin datos personales)
+document.addEventListener("submit", e => {
+  if (e.target.id === "form") gtag("event", "generate_lead", { page_path: location.pathname, form_id: e.target.id });
+});
+
 // Si cambias el número, cámbialo también en los HTML.
 const WHATSAPP_NUMBER = "18492701295";
 // Dirección larga a propósito: wa.me puede dañar los emojis al redirigir
