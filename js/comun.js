@@ -31,8 +31,7 @@ function aplicarTema(t){document.documentElement.dataset.tema=t;localStorage.set
  $("#temaBtn").textContent = t==="claro" ? "🌙 Oscuro" : "☀ Claro";}
 aplicarTema(localStorage.getItem("tu-tema") || "oscuro");
 $("#temaBtn").onclick = () => aplicarTema(document.documentElement.dataset.tema==="claro" ? "oscuro" : "claro");
-const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.08});
-$$(".reveal").forEach(el=>io.observe(el));
+$$(".reveal").forEach(el=>el.classList.add("visible"));
 function pills(el,items,cb){el.innerHTML="";items.forEach((t,i)=>{const b=document.createElement("button");
  b.type="button";b.className="pill c"+(i%4);b.textContent=t;
  b.onclick=()=>{[...el.children].forEach(x=>x.classList.remove("active"));b.classList.add("active");cb(t)};
