@@ -10,7 +10,7 @@ const enlaces = MENU.map(([id, href, t]) => `<a href="${RAIZ}${href}"${id === PA
 
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="navbar">
-<a class="brand" href="${RAIZ}index.html"><img src="${RAIZ}assets/logo.svg" width="48" height="48" alt=""><span>Tutorías <strong class="y">Universitarias</strong></span></a>
+<a class="brand" href="${RAIZ}index.html"><img src="${RAIZ}assets/logo.svg" width="48" height="48" alt=""><span>Tutorías <strong>Universitarias</strong></span></a>
 <nav id="navLinks" aria-label="Principal">${enlaces}</nav>
 <div class="nav-acciones">
 <button id="temaBtn" class="btn mini outline-b" type="button"></button>
@@ -33,7 +33,7 @@ function aplicarTema(t) {
   $("#temaBtn").textContent = t === "claro" ? "Oscuro" : "Claro";
   $("#temaBtn").setAttribute("aria-label", t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
 }
-aplicarTema(guardado === "claro" ? "claro" : "oscuro");
+aplicarTema(guardado || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro"));
 $("#temaBtn").onclick = () => {
   const t = document.documentElement.dataset.tema === "claro" ? "oscuro" : "claro";
   aplicarTema(t);
@@ -48,3 +48,43 @@ function pills(el, items, cb) {
     return b;
   }));
 }
+
+/* --- v5 carruseles + subsitios por subdominio --- */
+const SUBSITIOS={tareas:{nombre:"Tareas",acento:"#FFE270",servicio:"servicio-tareas.html"},
+practicas:{nombre:"Prácticas",acento:"#8BA3FF",servicio:"servicio-practicas.html"},
+examenes:{nombre:"Exámenes",acento:"#FF8577",servicio:"servicio-examenes.html"},
+tesis:{nombre:"Tesis",acento:"#78F57F",servicio:"servicio-tesis.html"},
+monograficos:{nombre:"Monográficos",acento:"#FFE270",servicio:"servicio-monograficos.html"}};
+(function(){const sub=location.hostname.split(".")[0];const cfg=SUBSITIOS[sub];
+ if(cfg&&location.hostname.includes("tutoriasuniversitarias")){
+  document.documentElement.dataset.subsitio=sub;
+  document.documentElement.style.setProperty("--acento",cfg.acento);
+  const b=document.querySelector(".brand span");if(b)b.innerHTML=`Tutorías <strong>${cfg.nombre}</strong>`;
+  document.title=`${cfg.nombre} | Tutorías Universitarias`;
+ }})();
+function hacerCarrusel(el){
+ if(!el||el.dataset.carrusel||el.children.length<3)return;el.dataset.carrusel="1";
+ const wrap=document.createElement("div");wrap.className="carrusel";
+ el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+ const nav=document.createElement("div");nav.className="carrusel-nav";
+ nav.innerHTML=`<div class="carrusel-puntos"></div>
+ <button class="carrusel-btn" aria-label="Anterior">‹</button>
+ <button class="carrusel-btn" aria-label="Siguiente">›</button>`;
+ wrap.appendChild(nav);
+ const puntos=nav.querySelector(".carrusel-puntos");
+ const paso=()=> (el.children[0]?.offsetWidth||300)+18;
+ [...el.children].forEach((_,i)=>{const d=document.createElement("button");
+  d.setAttribute("aria-label","Ir a la tarjeta "+(i+1));
+  d.onclick=()=>el.scrollTo({left:i*paso(),behavior:"smooth"});puntos.appendChild(d);});
+ const [prev,next]=nav.querySelectorAll(".carrusel-btn");
+ prev.onclick=()=>el.scrollBy({left:-paso(),behavior:"smooth"});
+ next.onclick=()=>el.scrollBy({left:paso(),behavior:"smooth"});
+ const marcar=()=>{const i=Math.round(el.scrollLeft/paso());
+  [...puntos.children].forEach((d,k)=>d.classList.toggle("activo",k===i));};
+ el.addEventListener("scroll",()=>requestAnimationFrame(marcar),{passive:true});marcar();
+ // Sin botones cuando todas las tarjetas caben en la pantalla
+ const ajustar=()=>{nav.hidden=el.scrollWidth<=el.clientWidth+4;};ajustar();addEventListener("resize",ajustar);
+}
+function initCarruseles(){document.querySelectorAll(".grid,.trust").forEach(hacerCarrusel);}
+document.addEventListener("DOMContentLoaded",()=>setTimeout(initCarruseles,50));
+new MutationObserver(()=>initCarruseles()).observe(document.body,{childList:true,subtree:true});

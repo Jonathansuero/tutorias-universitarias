@@ -74,9 +74,46 @@ nav a.activo{color:var(--y);border-bottom:3px solid var(--y);padding-bottom:4px}
 
 @media(max-width:600px){.trust{grid-template-columns:1fr 1fr}.trust article{min-width:0;padding:18px}.trust h3{font-size:1rem;overflow-wrap:anywhere}}
 
+/* --- v5 responsive + carruseles + contraste automático --- */
+:root{color-scheme:dark;--texto:#fff;--texto-suave:#d7dce6;--acento:var(--y)}
+html[data-tema="claro"]{color-scheme:light;--texto:#111;--texto-suave:#333;--y:#8a6400;--b:#2f4fd0;--g:#137a2a;--r:#b8321f}
+body{color:var(--texto);overflow-x:hidden}
+h1,h2,h3,summary,.brand{color:var(--texto)}
+nav a,.badge,.grid ul,.pill,.btn{color:var(--texto-suave)}
+.superficie-clara{background:#f7f7f5;color:#111}.superficie-clara p,.superficie-clara li{color:#444}
+.superficie-oscura{background:#0d0d0d;color:#fff}.superficie-oscura p,.superficie-oscura li{color:#c9d1de}
+html[data-subsitio] .brand strong{color:var(--acento)}
+/* Carrusel táctil */
+.carrusel{position:relative}
+.carrusel .grid,.carrusel .trust{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:6px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrusel .grid::-webkit-scrollbar,.carrusel .trust::-webkit-scrollbar{display:none}
+.carrusel .grid>*,.carrusel .trust>article{flex:0 0 min(340px,86%);scroll-snap-align:start}
+.carrusel-nav{display:flex;align-items:center;gap:14px;justify-content:flex-end;margin-top:2px}
+.carrusel-btn{width:46px;height:46px;border-radius:50%;border:2px solid var(--acento);background:transparent;color:var(--texto);font-size:1.3rem;cursor:pointer}
+.carrusel-btn:hover{background:var(--acento);color:#111}
+.carrusel-puntos{display:flex;gap:8px}
+.carrusel-puntos button{width:11px;height:11px;border-radius:50%;border:0;background:var(--mut);cursor:pointer;padding:0}
+.carrusel-puntos button.activo{background:var(--acento);transform:scale(1.35)}
+/* Responsive pulido */
+img{max-width:100%;height:auto}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:repeat(2,1fr)}nav{gap:18px}}
+@media(max-width:900px){
+ section{padding:44px 0 14px}.hero{padding-top:48px;gap:28px}
+ .carrusel .grid>*{flex-basis:86%}
+ .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+ .pill{flex:0 0 auto}
+ h1{font-size:clamp(2.2rem,10vw,3.2rem)} .row .btn{flex:1;text-align:center}
+ footer{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:640px){.trust{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+ .navbar{padding:10px 4vw}.brand{font-size:1.05rem}.brand img{width:40px;height:40px}
+ .hero-card{padding:24px}.btn{padding:13px 20px}}
+@media(max-width:420px){.trust{grid-template-columns:1fr}.carrusel .trust>article{flex-basis:86%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
 /* --- Páginas separadas --- */
 [hidden]{display:none!important}*{min-width:0}body{overflow-x:clip}a{color:inherit}:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-html{color-scheme:dark}html[data-tema="claro"]{color-scheme:light;--y:#8a6400;--b:#2f4fd0;--g:#137a2a;--r:#b8321f}
 .y-bg{background:#FFE270}.b-bg{background:#8BA3FF}.g-bg{background:#78F57F}.r-bg{background:#FF8577}
 .navbar{gap:18px}.navbar nav{gap:22px}.navbar nav a{white-space:nowrap;font-size:1rem}.brand{line-height:1.1}
 section{padding:56px 0 24px}h1.t{font-size:clamp(2.1rem,4.800vw,3.600rem);line-height:1.06;margin:12px 0 16px;max-width:18em;text-wrap:balance}h1,h2{text-wrap:balance}
@@ -108,3 +145,10 @@ footer{align-items:flex-start;padding-bottom:90px}.pie-nombre{font:800 1.500rem 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 footer img{flex:none}h1.t{margin-top:18px}body[data-pagina="contacto"] #waFlotante{display:none}.btn.mini{white-space:nowrap}
 @media(max-width:600px){.trust article{padding:18px 14px}.trust h3{font-size:1rem}.trust p{font-size:.95rem}}
+.navbar nav a,.btn,.pill{color:var(--texto)}.carrusel{margin-top:10px}
+.carrusel-puntos button{position:relative}.carrusel-puntos button::after{content:"";position:absolute;inset:-8px -4px}
+.btn.solid-g,.pill.active{color:#111}html[data-tema="claro"] .pill.active{color:#fff}.brand strong{color:var(--acento)}
+.row .btn{white-space:nowrap}#materiasPills{flex-wrap:wrap;overflow:visible}
+/* En pantallas grandes, los 4 cuadros, los pasos y la página Servicios se ven completos; el carrusel queda para la portada y el celular */
+@media(min-width:901px){.carrusel .trust{display:grid;overflow:visible;padding-top:36px}.carrusel .steps,body:not([data-pagina="inicio"]) .carrusel .grid{display:grid;overflow:visible}}
+@media(max-width:900px){.row .btn{flex:1 1 auto}}

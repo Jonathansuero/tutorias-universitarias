@@ -19,3 +19,5 @@ curl -fsSL https://raw.githubusercontent.com/Jonathansuero/tutorias-universitari
 ```
 
 Después: `tutorias actualizar`, `tutorias revertir`, `tutorias logs`.
+
+Subdominios (tareas, practicas, examenes, tesis, monograficos): ver `deploy/SUBDOMINIOS.md`.
