@@ -12,6 +12,12 @@ Web de [tutoriasuniversitarias.com](https://tutoriasuniversitarias.com). HTML, C
 | `css/styles.css` | Colores y diseño |
 | `nginx.conf`, `Dockerfile`, `tools/` | Servidor |
 
+Direcciones limpias: `/servicios` muestra `servicios.html`. Lo hace `nginx.conf`, así que para verla en tu computadora usa Docker:
+
+```
+docker build -t tutorias . && docker run --rm -p 8000:8000 tutorias
+```
+
 ## Instalar en el VPS (como root)
 
 ```

@@ -1,37 +1,45 @@
-// Común a todas las páginas: menú, pie, tema y botón de WhatsApp.
+// Común a todas las páginas: menú, pie, tema, carrusel y botón de WhatsApp.
 // Si cambias el número, cámbialo también en solicitud.html.
 const WHATSAPP_NUMBER = "18492701295";
 const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+const ruta = p => "/" + p; // direcciones limpias, sin .html
 const $ = s => document.querySelector(s);
 const PAGINA = document.body.dataset.pagina;
-const RAIZ = PAGINA ? "" : "/"; // la página 404 puede mostrarse en cualquier dirección
-const MENU = [["inicio", "index.html", "Inicio"], ["servicios", "servicios.html", "Servicios"], ["materias", "materias.html", "Materias"], ["metodologia", "metodologia.html", "Metodología"], ["guias", "guias.html", "Guías"], ["preguntas", "preguntas.html", "Preguntas"], ["contacto", "solicitud.html", "Contacto"]];
-const enlaces = MENU.map(([id, href, t]) => `<a href="${RAIZ}${href}"${id === PAGINA ? ' class="activo" aria-current="page"' : ""}>${t}</a>`).join("");
+const MENU = [["inicio", "", "Inicio"], ["servicios", "servicios", "Servicios"], ["materias", "materias", "Materias"], ["metodologia", "metodologia", "Metodología"], ["guias", "guias", "Guías"], ["preguntas", "preguntas", "Preguntas"], ["contacto", "solicitud", "Contacto"]];
+const SERVICIOS = [["servicio-tareas", "Tareas"], ["servicio-practicas", "Prácticas"], ["servicio-examenes", "Exámenes"], ["servicio-tesis", "Tesis"], ["servicio-monograficos", "Monográficos"], ["servicio-ensayos", "Ensayos y APA"]];
+const li = (p, t) => `<li><a href="${ruta(p)}">${t}</a></li>`;
 
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="navbar">
-<a class="brand" href="${RAIZ}index.html"><img src="${RAIZ}assets/logo.svg" width="48" height="48" alt=""><span>Tutorías <strong>Universitarias</strong></span></a>
-<nav id="navLinks" aria-label="Principal">${enlaces}</nav>
-<div class="nav-acciones">
-<button id="temaBtn" class="btn mini outline-b" type="button"></button>
-<a class="btn mini outline-y" href="${RAIZ}solicitud.html">Solicitar</a>
-<button id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><i></i><i></i><i></i></button></div>
+<a class="brand" href="${ruta("")}"><img src="/assets/logo.svg" width="46" height="46" alt=""><span>Tutorías <strong>Universitarias</strong></span></a>
+<nav id="navLinks" aria-label="Principal">${MENU.map(([id, p, t]) => `<a href="${ruta(p)}"${id === PAGINA ? ' class="activo" aria-current="page"' : ""}>${t}</a>`).join("")}
+<button id="temaBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17A8.500 8.500 0 0 0 12 3.500z" fill="currentColor"/></svg><span></span></button></nav>
+<a class="btn" href="${ruta("solicitud")}">Solicitar</a>
+<button id="menuToggle" class="icono" type="button" aria-label="Menú" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
 </header>`);
-$("footer").innerHTML = `<img src="${RAIZ}assets/logo.svg" width="56" height="56" alt="">
-<div><strong class="pie-nombre">Tutorías Universitarias<span class="r">.</span></strong>
-<p><span class="y">Tareas</span> · <span class="b">Prácticas</span> · <span class="g">Exámenes</span> · <span class="r">Tesis</span> · <span class="y">Monográficos</span> — apoyo en todo tipo de trabajo universitario.</p>
-<p class="pie-links">${enlaces}<a href="${RAIZ}confianza.html">Compromisos</a></p></div>`;
+$("footer").innerHTML = `
+<div class="pie-marca"><img src="/assets/logo.svg" width="60" height="60" alt=""><p class="nombre">Tutorías Universitarias<span class="r">.</span></p>
+<p>Tareas, prácticas, exámenes, tesis y monográficos: apoyo en todo tipo de trabajo universitario.</p></div>
+<div class="pie-listas">
+<div><h2>Páginas</h2><ul>${MENU.slice(1, 6).map(([, p, t]) => li(p, t)).join("")}</ul></div>
+<div><h2>Servicios</h2><ul>${SERVICIOS.map(([p, t]) => li(p, t)).join("")}</ul></div>
+<div><h2>Contacto</h2><ul>${li("solicitud", "Solicitar tutoría")}<li><a href="${waLink("¡Hola! Quiero información sobre una tutoría.")}">WhatsApp</a></li>${li("confianza", "Nuestros compromisos")}</ul></div>
+</div>`;
 document.body.insertAdjacentHTML("beforeend", `<a id="waFlotante" href="${waLink("¡Hola! Quiero información sobre una tutoría.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#111" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19z"/></svg><span>WhatsApp</span></a>`);
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19z"/></svg><span>WhatsApp</span></a>`);
 
-$("#menuToggle").onclick = () => $("#menuToggle").setAttribute("aria-expanded", $("#navLinks").classList.toggle("active"));
+// Menú en celular y tableta: se cierra con Escape o al tocar fuera
+const abrirMenu = si => { $("#navLinks").classList.toggle("active", si); $("#menuToggle").setAttribute("aria-expanded", si); };
+$("#menuToggle").onclick = () => abrirMenu(!$("#navLinks").classList.contains("active"));
+document.addEventListener("click", e => { if (!e.target.closest(".navbar")) abrirMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#navLinks").classList.contains("active")) { abrirMenu(false); $("#menuToggle").focus(); } });
 
+// Tema: el del sistema, hasta que la persona elige otro
 let guardado = null;
 try { guardado = localStorage.getItem("tu-tema"); } catch {}
 function aplicarTema(t) {
   document.documentElement.dataset.tema = t;
-  $("#temaBtn").textContent = t === "claro" ? "Oscuro" : "Claro";
-  $("#temaBtn").setAttribute("aria-label", t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+  $("#temaBtn span").textContent = t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro";
 }
 aplicarTema(guardado || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro"));
 $("#temaBtn").onclick = () => {
@@ -49,42 +57,33 @@ function pills(el, items, cb) {
   }));
 }
 
-/* --- v5 carruseles + subsitios por subdominio --- */
-const SUBSITIOS={tareas:{nombre:"Tareas",acento:"#FFE270",servicio:"servicio-tareas.html"},
-practicas:{nombre:"Prácticas",acento:"#8BA3FF",servicio:"servicio-practicas.html"},
-examenes:{nombre:"Exámenes",acento:"#FF8577",servicio:"servicio-examenes.html"},
-tesis:{nombre:"Tesis",acento:"#78F57F",servicio:"servicio-tesis.html"},
-monograficos:{nombre:"Monográficos",acento:"#FFE270",servicio:"servicio-monograficos.html"}};
-(function(){const sub=location.hostname.split(".")[0];const cfg=SUBSITIOS[sub];
- if(cfg&&location.hostname.includes("tutoriasuniversitarias")){
-  document.documentElement.dataset.subsitio=sub;
-  document.documentElement.style.setProperty("--acento",cfg.acento);
-  const b=document.querySelector(".brand span");if(b)b.innerHTML=`Tutorías <strong>${cfg.nombre}</strong>`;
-  document.title=`${cfg.nombre} | Tutorías Universitarias`;
- }})();
-function hacerCarrusel(el){
- if(!el||el.dataset.carrusel||el.children.length<3)return;el.dataset.carrusel="1";
- const wrap=document.createElement("div");wrap.className="carrusel";
- el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
- const nav=document.createElement("div");nav.className="carrusel-nav";
- nav.innerHTML=`<div class="carrusel-puntos"></div>
- <button class="carrusel-btn" aria-label="Anterior">‹</button>
- <button class="carrusel-btn" aria-label="Siguiente">›</button>`;
- wrap.appendChild(nav);
- const puntos=nav.querySelector(".carrusel-puntos");
- const paso=()=> (el.children[0]?.offsetWidth||300)+18;
- [...el.children].forEach((_,i)=>{const d=document.createElement("button");
-  d.setAttribute("aria-label","Ir a la tarjeta "+(i+1));
-  d.onclick=()=>el.scrollTo({left:i*paso(),behavior:"smooth"});puntos.appendChild(d);});
- const [prev,next]=nav.querySelectorAll(".carrusel-btn");
- prev.onclick=()=>el.scrollBy({left:-paso(),behavior:"smooth"});
- next.onclick=()=>el.scrollBy({left:paso(),behavior:"smooth"});
- const marcar=()=>{const i=Math.round(el.scrollLeft/paso());
-  [...puntos.children].forEach((d,k)=>d.classList.toggle("activo",k===i));};
- el.addEventListener("scroll",()=>requestAnimationFrame(marcar),{passive:true});marcar();
- // Sin botones cuando todas las tarjetas caben en la pantalla
- const ajustar=()=>{nav.hidden=el.scrollWidth<=el.clientWidth+4;};ajustar();addEventListener("resize",ajustar);
+// Carrusel táctil (el CSS lo usa solo en celular y tableta)
+for (const el of document.querySelectorAll(".carrusel")) {
+  const nav = document.createElement("div");
+  nav.className = "carrusel-nav";
+  nav.innerHTML = `<div class="carrusel-puntos" aria-hidden="true">${"<i></i>".repeat(el.children.length)}</div>
+<button class="icono" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="icono" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  el.after(nav);
+  const [antes, sigue] = nav.querySelectorAll("button"), puntos = nav.querySelectorAll("i");
+  const paso = () => el.children[1].offsetLeft - el.children[0].offsetLeft;
+  const marcar = () => {
+    const fin = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    const n = fin ? puntos.length - 1 : Math.round(el.scrollLeft / (paso() || 1));
+    puntos.forEach((p, i) => p.classList.toggle("activo", i === n));
+  };
+  antes.onclick = () => el.scrollBy({ left: -paso(), behavior: "smooth" });
+  sigue.onclick = () => el.scrollBy({ left: paso(), behavior: "smooth" });
+  el.addEventListener("scroll", () => requestAnimationFrame(marcar), { passive: true });
+  marcar();
 }
-function initCarruseles(){document.querySelectorAll(".grid,.trust").forEach(hacerCarrusel);}
-document.addEventListener("DOMContentLoaded",()=>setTimeout(initCarruseles,50));
-new MutationObserver(()=>initCarruseles()).observe(document.body,{childList:true,subtree:true});
+
+// Subdominios: mismo sitio, con el nombre y el color del servicio (ver deploy/SUBDOMINIOS.md)
+const SUBSITIOS = { tareas: ["Tareas", "y"], practicas: ["Prácticas", "b"], examenes: ["Exámenes", "r"], tesis: ["Tesis", "g"], monograficos: ["Monográficos", "y"] };
+const sub = location.hostname.split(".")[0];
+if (SUBSITIOS[sub] && location.hostname.endsWith("tutoriasuniversitarias.com")) {
+  const [nombre, color] = SUBSITIOS[sub];
+  document.documentElement.style.setProperty("--acento", `var(--${color})`);
+  $(".brand strong").textContent = nombre;
+  if (PAGINA === "inicio") document.title = `${nombre} | Tutorías Universitarias`;
+}
