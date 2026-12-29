@@ -206,9 +206,15 @@ textarea{resize:vertical;min-height:130px}
 #mensaje{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--texto)}
 
 /* --- Pie y WhatsApp flotante --- */
-footer{display:grid;gap:32px;margin-top:var(--aire);padding-block:44px 104px;border-top:1px solid var(--line)}
-.pie-marca{display:grid;align-content:start;gap:12px;justify-items:start;max-width:34ch}
+/* El pie es negro también en tema claro, por eso repite los colores del tema oscuro */
+footer{--texto:#fff;--mut:#a9b2c0;--line:#2a2a2a;--y:#FFE270;--b:#8BA3FF;--g:#78F57F;--r:#FF8577;
+ margin-top:var(--aire);padding-block:44px 104px;background:#000;color:var(--texto);border-top:1px solid var(--line)}
 .pie-listas{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.pie-marca{display:grid;gap:16px 24px;align-items:center;margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+.tel{white-space:nowrap}
+.pie-servicios{margin-block:6px}
+.pie-servicios a{display:inline-block;padding-block:6px;text-decoration:none}
+.pie-servicios a:hover,.pie-servicios [aria-current]{text-decoration:underline}
 footer h2{font-size:1.125rem;margin-bottom:6px}
 footer li a{display:block;padding:7px 0;color:var(--mut);text-decoration:none}
 footer li [aria-current]{color:var(--texto);font-weight:600}
@@ -228,6 +234,7 @@ body[data-pagina="contacto"] #waFlotante{display:none}
  .card{padding:26px}
  .brand{font-size:1.3rem}.brand img{width:46px}
  .pie-listas,.servicios{grid-template-columns:repeat(3,1fr)}
+ .pie-marca{grid-template-columns:auto 1fr}
 }
 @media(min-width:760px){
  .trust{grid-template-columns:repeat(4,1fr)}.trust.tres{grid-template-columns:repeat(3,1fr)}
@@ -253,7 +260,6 @@ body[data-pagina="contacto"] #waFlotante{display:none}
  .lateral aside:not(form+aside),.indice{position:sticky;top:96px}
  .indice{order:0}
  .partida{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:start}
- footer{grid-template-columns:1fr 1.7fr;gap:56px}
 }
 @media(min-width:1100px){
  .navbar{min-height:76px;gap:14px}

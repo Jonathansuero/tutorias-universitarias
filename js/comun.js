@@ -6,8 +6,8 @@ const ruta = p => "/" + p; // direcciones limpias, sin .html
 const $ = s => document.querySelector(s);
 const PAGINA = document.body.dataset.pagina;
 const MENU = [["inicio", "", "Inicio"], ["servicios", "servicios", "Servicios"], ["metodologia", "metodologia", "Metodología"], ["confianza", "confianza", "Compromisos"], ["preguntas", "preguntas", "Preguntas"]];
+const SERVICIOS_PIE = [["servicio-tareas", "Tareas", "y"], ["servicio-practicas", "Prácticas", "b"], ["servicio-examenes", "Exámenes", "g"], ["servicio-tesis", "Tesis", "r"], ["servicio-monograficos", "Monográficos", "y"], ["servicio-ensayos", "Ensayos y APA", "b"]];
 const PIE = [
-  ["Servicios", [["servicio-tareas", "Tareas"], ["servicio-practicas", "Prácticas"], ["servicio-examenes", "Exámenes"], ["servicio-tesis", "Tesis"], ["servicio-monograficos", "Monográficos"], ["servicio-ensayos", "Ensayos y APA"]]],
   ["Materias", [["materia-matematicas", "Matemáticas"], ["materia-estadistica", "Estadística"], ["materia-contabilidad", "Contabilidad"], ["materia-derecho", "Derecho"], ["materias", "Ver todas"]]],
   ["Guías gratuitas", [["guia-normas-apa-7", "Normas APA 7"], ["guia-como-hacer-un-monografico", "Hacer un monográfico"], ["guia-como-plantear-una-tesis", "Plantear una tesis"], ["guias", "Ver todas"]]],
 ];
@@ -24,10 +24,13 @@ document.body.insertAdjacentHTML("afterbegin", `
 <a class="btn${PAGINA === "contacto" ? " lleno" : ""}" id="irContacto" href="${ruta("solicitud")}"${PAGINA === "contacto" ? ' aria-current="page"' : ""}>Contacto</a>
 <button id="menuToggle" class="icono" type="button" aria-label="Menú" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
 </header>`);
+const aqui = p => location.pathname.endsWith(ruta(p)) ? ' aria-current="page"' : "";
 $("footer").innerHTML = `
-<div class="pie-marca"><img src="/assets/logo.svg" width="60" height="60" alt=""><p class="nombre">Tutorías Universitarias<span class="r">.</span></p>
-<p><a href="${waLink("¡Hola! Quiero información sobre una tutoría.")}">WhatsApp: +1 849 270 1295</a></p></div>
-<div class="pie-listas">${PIE.map(([t, xs]) => `<div><h2>${t}</h2><ul>${xs.map(([p, n]) => `<li><a href="${ruta(p)}"${location.pathname.endsWith(ruta(p)) ? ' aria-current="page"' : ""}>${n}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
+<div class="pie-listas">${PIE.map(([t, xs]) => `<div><h2>${t}</h2><ul>${xs.map(([p, n]) => `<li><a href="${ruta(p)}"${aqui(p)}>${n}</a></li>`).join("")}</ul></div>`).join("")}
+<div><h2>Contacto</h2><ul><li><a href="${waLink("¡Hola! Quiero información sobre una tutoría.")}">WhatsApp: <span class="tel">+1 849 270 1295</span></a></li><li><a href="${ruta("solicitud")}"${aqui("solicitud")}>Solicitar una tutoría</a></li></ul></div></div>
+<div class="pie-marca"><img src="/assets/logo.svg" width="68" height="68" alt=""><div><p class="nombre">Tutorías Universitarias<span class="r">.</span></p>
+<p class="pie-servicios">${SERVICIOS_PIE.map(([p, n, c]) => `<a class="${c}" href="${ruta(p)}"${aqui(p)}>${n}</a>`).join(" · ")} — todo tipo de trabajo universitario.</p>
+<p>© 2026 Tutorías Universitarias</p></div></div>`;
 document.body.insertAdjacentHTML("beforeend", `<a id="waFlotante" href="${waLink("¡Hola! Quiero información sobre una tutoría.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19z"/></svg><span>WhatsApp</span></a>`);
 
