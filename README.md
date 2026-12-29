@@ -7,7 +7,7 @@ Web de [tutoriasuniversitarias.com](https://tutoriasuniversitarias.com). HTML, C
 | `index.html`, `servicios.html`, `metodologia.html`, `confianza.html`, `preguntas.html`, `solicitud.html` | Las páginas del menú (`solicitud` es Contacto) |
 | `servicio-*.html` | Una página por servicio; sus opciones pasan a Contacto ya marcadas |
 | `materia-*.html`, `guias.html`, `guia-*.html` | Se llega desde el final de cada página |
-| `js/comun.js` | Menú, pie, botón Volver, tema y número de WhatsApp |
+| `js/comun.js` | Botón Volver, tema, carrusel y botón de WhatsApp (menú y pie están en cada HTML) |
 | `js/servicio.js` | Opciones y espacio libre de cada servicio; pasan a Contacto |
 | `js/chat.js` | Chat del Tutor: respuestas escritas de antemano, sin conexión a ningún servicio |
 | `js/solicitud.js` | Contacto: opciones por servicio y mensaje de WhatsApp |

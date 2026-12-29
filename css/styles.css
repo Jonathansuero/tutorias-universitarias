@@ -58,6 +58,8 @@ section{padding-block:var(--aire) 0}
 .volver svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 main>section:first-child{padding-block:clamp(32px,5vw,64px)}
 section>h2{margin-bottom:24px}h2+.intro{margin-bottom:24px}
+.saltar{position:absolute;left:-999px;z-index:50;padding:12px 18px;background:var(--bg);color:var(--texto)}
+.saltar:focus{left:8px;top:8px}
 /* --- Botones --- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:2px solid var(--b);border-radius:999px;background:none;color:var(--texto);font:800 1.0625rem/1.2 var(--titulos);text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,transform .15s}
 .btn:hover{background:color-mix(in srgb,var(--b) 18%,transparent)}
@@ -165,6 +167,9 @@ a.tarjeta:hover{border-color:var(--borde)}
 .guia article h2{margin-top:36px}
 .guia article li{color:var(--mut);margin-left:1.2em;list-style:disc}
 .guia article li+li{margin-top:6px}
+.ejemplo{overflow-wrap:anywhere;padding:16px 18px;border-left:4px solid var(--acento);border-radius:0 14px 14px 0;background:var(--bg)}
+.ejemplo p+p{margin-top:8px}.ejemplo b,.guia li b{color:var(--texto)}
+.guia article ol li{list-style:decimal}
 .indice{order:-1;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .indice strong{font:800 1.125rem/1.2 var(--titulos)}
 .indice a{display:block;padding:7px 0}
