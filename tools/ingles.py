@@ -7,7 +7,7 @@ Si cambias un texto en español, el programa se detiene y dice cuáles faltan po
 También pone en todas las páginas el botón de idioma, las etiquetas hreflang y el sitemap.
 """
 import glob, html, json, os, re, sys
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 U = 'https://tutoriasuniversitarias.com/'
 D = json.load(open('tools/ingles.json'))
 RUTAS = json.loads(re.search(r'const RUTAS_EN = (\{.*?\});', open('js/comun.js').read(), re.S)[1])
@@ -24,6 +24,8 @@ def tr(t, f):
     return t.replace(c, v)
 
 def direccion(h):
+    w = re.fullmatch(r'(https://api\.whatsapp\.com/.*text=)(.+)', h)
+    if w: return w[1] + quote(D[unquote(w[2])])
     m = re.fullmatch(r'/([a-z0-9-]*)([?#].*)?', h)
     if not m or m[1] not in RUTAS: return h
     return '/' + RUTAS[m[1]] + re.sub(r'(materia=)([^&]+)', lambda k: k[1] + D[k[2]], m[2] or '')
