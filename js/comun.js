@@ -1,14 +1,15 @@
 // Común a todas las páginas: menú, pie, tema, carrusel y botón de WhatsApp.
 // Si cambias el número, cámbialo también en solicitud.html.
 const WHATSAPP_NUMBER = "18492701295";
-const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+// Dirección larga a propósito: wa.me puede dañar los emojis al redirigir
+const waLink = msg => `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(msg)}`;
 const ruta = p => "/" + p; // direcciones limpias, sin .html
 const $ = s => document.querySelector(s);
 const PAGINA = document.body.dataset.pagina;
 const MENU = [["inicio", "", "Inicio"], ["servicios", "servicios", "Servicios"], ["metodologia", "metodologia", "Metodología"], ["confianza", "confianza", "Compromisos"], ["preguntas", "preguntas", "Preguntas"]];
 const SERVICIOS_PIE = [["servicio-tareas", "Tareas", "y"], ["servicio-practicas", "Prácticas", "b"], ["servicio-examenes", "Exámenes", "g"], ["servicio-tesis", "Tesis", "r"], ["servicio-monograficos", "Monográficos", "y"], ["servicio-ensayos", "Ensayos y APA", "b"]];
 const PIE = [
-  ["Materias", [["materia-matematicas", "Matemáticas"], ["materia-estadistica", "Estadística"], ["materia-contabilidad", "Contabilidad"], ["materia-derecho", "Derecho"], ["materias", "Ver todas"]]],
+  ["Materias", [["materia-matematicas", "Matemáticas"], ["materia-estadistica", "Estadística"], ["materia-contabilidad", "Contabilidad"], ["materia-derecho", "Derecho"]]],
   ["Guías gratuitas", [["guia-normas-apa-7", "Normas APA 7"], ["guia-como-hacer-un-monografico", "Hacer un monográfico"], ["guia-como-plantear-una-tesis", "Plantear una tesis"], ["guias", "Ver todas"]]],
 ];
 
@@ -31,8 +32,8 @@ $("footer").innerHTML = `
 <div class="pie-marca"><img src="/assets/logo.svg" width="68" height="68" alt=""><div><p class="nombre">Tutorías Universitarias<span class="r">.</span></p>
 <p class="pie-servicios">${SERVICIOS_PIE.map(([p, n, c]) => `<a class="${c}" href="${ruta(p)}"${aqui(p)}>${n}</a>`).join(" · ")} — todo tipo de trabajo universitario.</p>
 <p>© 2026 Tutorías Universitarias</p></div></div>`;
-document.body.insertAdjacentHTML("beforeend", `<a id="waFlotante" href="${waLink("¡Hola! Quiero información sobre una tutoría.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19z"/></svg><span>WhatsApp</span></a>`);
+document.body.insertAdjacentHTML("beforeend", `<div id="flotantes"><a id="waFlotante" href="${waLink("¡Hola! Quiero información sobre una tutoría.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19z"/></svg><span>WhatsApp</span></a></div>`);
 
 // Volver: regresa a la página anterior tal como estaba; si no hay anterior, usa el enlace
 for (const a of document.querySelectorAll("[data-volver]")) a.onclick = e => {
@@ -66,15 +67,6 @@ $("#temaBtn").onclick = () => {
   aplicarTema(t);
   try { localStorage.setItem("tu-tema", t); } catch {}
 };
-
-function pills(el, items, cb) {
-  el.replaceChildren(...items.map((t, i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "pill c" + (i % 4); b.textContent = t;
-    b.onclick = () => { for (const x of el.children) x.classList.toggle("active", x === b); cb(t); };
-    return b;
-  }));
-}
 
 // Carrusel táctil (el CSS lo usa solo en celular y tableta)
 for (const el of document.querySelectorAll(".carrusel")) {
