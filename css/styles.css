@@ -229,12 +229,15 @@ footer{--texto:#fff;--mut:#a9b2c0;--line:#2a2a2a;--y:#FFE270;--b:#8BA3FF;--g:#78
 .pie-listas{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
 .pie-listas>:last-child{grid-column:1/-1}
 .pie-marca{display:grid;gap:16px 24px;align-items:center;margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
-.tel{white-space:nowrap}
 .pie-servicios{margin-block:6px}
 .pie-servicios a{display:inline-block;padding-block:6px;text-decoration:none}
 .pie-servicios a:hover,.pie-servicios [aria-current]{text-decoration:underline}
+.contactos a{display:flex;align-items:center;gap:14px;min-height:44px;padding:5px 0;color:var(--mut);font-weight:400;text-decoration:none;overflow-wrap:anywhere}
+.contactos a:hover{color:var(--texto);text-decoration:underline}
+.contactos svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hablar h3{margin-bottom:-10px;padding-top:18px;border-top:1px solid #2a2a2a;justify-self:stretch}
 footer h2{font-size:1.125rem;margin-bottom:6px}
-footer li a{display:block;padding:7px 0;color:var(--mut);text-decoration:none}
+footer li a:not(.contactos a){display:block;padding:7px 0;color:var(--mut);text-decoration:none}
 footer li [aria-current]{color:var(--texto);font-weight:600}
 footer li a:hover{color:var(--texto);text-decoration:underline}
 #flotantes{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;display:flex;gap:10px}
@@ -267,7 +270,7 @@ body[data-pagina="contacto"] #waFlotante{display:none}
 #tutorForm input{flex:1;min-height:46px}
 #tutorForm .icono{width:46px;height:46px;background:#8BA3FF;border-color:#8BA3FF;color:#111}
 
-@media(max-width:659px){.brand strong{display:block}}
+@media(max-width:659px){.hablar{padding:20px}.contactos a{gap:10px}.brand strong{display:block}}
 @media(max-width:359px){.primero{padding:14px}.servicios{gap:8px}.servicios label{padding:9px;font-size:1rem;overflow-wrap:anywhere}.trust{grid-template-columns:1fr;gap:16px}.brand{font-size:.95rem;gap:8px}.brand img{width:32px}.navbar{gap:7px}.navbar .btn{flex:none;padding-inline:13px}}
 
 @media(min-width:660px){
@@ -278,7 +281,7 @@ body[data-pagina="contacto"] #waFlotante{display:none}
  .card{padding:26px}
  .brand{font-size:1.3rem}.brand img{width:46px}
  .servicios{grid-template-columns:repeat(3,1fr)}
- .pie-listas{grid-template-columns:1fr 1fr 1.3fr}.pie-listas>:last-child{grid-column:auto}
+ .pie-listas{grid-template-columns:1fr 1fr 1.7fr}.pie-listas>:last-child{grid-column:auto}
  .pie-marca{grid-template-columns:auto 1fr}
 }
 @media(min-width:760px){
