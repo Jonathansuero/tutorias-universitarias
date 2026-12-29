@@ -1,25 +1,21 @@
 # Tutorías Universitarias
 
-Página interactiva (HTML, CSS, JS y Python): expertos en tareas, prácticas,
-exámenes, tesis, monográficos y todo tipo de trabajo universitario.
+Web de [tutoriasuniversitarias.com](https://tutoriasuniversitarias.com). HTML, CSS y JavaScript, sin dependencias.
 
-## Correr local
-```bash
-python app.py   # http://localhost:8000
+| Archivo | Qué es |
+|---|---|
+| `index.html`, `servicios.html`, `materias.html`, `metodologia.html`, `guias.html`, `preguntas.html`, `solicitud.html` | Las páginas del menú |
+| `servicio-*.html`, `materia-*.html`, `guia-*.html` | Una página por servicio, materia y guía |
+| `js/comun.js` | Menú, pie, tema claro u oscuro y número de WhatsApp |
+| `js/materias.js` | Lista de materias |
+| `js/solicitud.js` | Formulario: prepara el mensaje de WhatsApp |
+| `css/styles.css` | Colores y diseño |
+| `nginx.conf`, `Dockerfile`, `tools/` | Servidor |
+
+## Instalar en el VPS (como root)
+
+```
+curl -fsSL https://raw.githubusercontent.com/Jonathansuero/tutorias-universitarias/main/tools/instalar_docker.sh | bash -s -- --reemplazar
 ```
 
-## Configurar antes de publicar (js/comun.js)
-- `WHATSAPP_NUMBER`: número real (código de país + número, sin + ni espacios).
-- `PAYMENT_LINK`: enlace de pago en línea (opcional; vacío = se coordina por WhatsApp).
-- Precios base del cotizador: `base` en `js/datos.js`.
-
-## Páginas
-Inicio, Servicios, Materias, Cotizador, Ejemplos, Solicitud (3 pasos + archivos),
-Seguimiento, Confianza, Guías (APA 7, monográfico, tesis), Panel local de
-solicitudes, páginas SEO por servicio (`servicio-*.html`) y materia fuerte
-(`materia-*.html`), `sitemap.xml` y `robots.txt`.
-
-## Publicar en el VPS
-```bash
-cd /opt/tutorias-universitarias && git pull && tutorias actualizar
-```
+Después: `tutorias actualizar`, `tutorias revertir`, `tutorias logs`.
