@@ -103,3 +103,4 @@ $("#copiar").onclick = async () => {
   try { await navigator.clipboard.writeText(mensaje); $("#copiar").textContent = "Copiado"; }
   catch { getSelection().selectAllChildren($("#mensaje")); $("#copiar").textContent = "Texto seleccionado, cópialo"; }
 };
+$("#hablar").href = waLink("👋 ¡Hola! Quiero información sobre una tutoría.");

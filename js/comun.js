@@ -44,6 +44,12 @@ for (const a of document.querySelectorAll("[data-volver]")) a.onclick = e => {
 // Desde un servicio o materia, Contacto ya lo lleva elegido
 if (document.body.dataset.pedido) $("#irContacto").href = ruta("solicitud?" + document.body.dataset.pedido);
 
+// Barra de avance con los colores del logo
+document.body.insertAdjacentHTML("afterbegin", '<div id="avance" aria-hidden="true"></div>');
+const avanzar = () => { const e = document.documentElement, t = e.scrollHeight - innerHeight; $("#avance").style.transform = `scaleX(${t > 0 ? scrollY / t : 0})`; };
+addEventListener("scroll", avanzar, { passive: true });
+addEventListener("resize", avanzar);
+
 // Menú en celular y tableta: se cierra con Escape o al tocar fuera
 const abrirMenu = si => { $("#navLinks").classList.toggle("active", si); $("#menuToggle").setAttribute("aria-expanded", si); };
 $("#menuToggle").onclick = () => abrirMenu(!$("#navLinks").classList.contains("active"));
