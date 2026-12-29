@@ -13,18 +13,25 @@
 <meta property="og:locale" content="es_DO">
 <link rel="icon" href="/assets/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=20261229v8">
+<link rel="stylesheet" href="/css/styles.css?v=20261229v9">
 </head>
-<body data-pagina="servicios">
+<body class="tono-y" data-pedido="servicio=tareas" data-pagina="servicios">
 <main id="contenido">
-<section><div class="cab"><p class="migas"><a href="/servicios">Servicios</a> <span aria-hidden="true">/</span> Tareas y Asignaciones</p><span class="icon y-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><h1>Tareas y Asignaciones<span class="y">.</span></h1><p class="intro">Te explicamos cuestionarios, guías de estudio, investigaciones cortas y ejercicios teóricos o numéricos para que los resuelvas tú.</p></div>
-<div class="lateral">
-<div><p>Trae el enunciado y lo que ya intentaste. Buscamos dónde te trabaste y lo trabajamos contigo.</p><h2>Qué hacemos contigo</h2><ol class="hechos"><li>Leemos juntos el enunciado: qué te piden y con qué datos</li><li>Resolvemos ejercicios parecidos como modelo</li><li>Comentamos tu procedimiento antes de que entregues</li></ol><h2>Incluye</h2><ul><li>Explicaciones paso a paso</li><li>Revisión de tu borrador</li><li>Cómo leer y cumplir la rúbrica</li></ul></div>
-<aside class="card"><h2>Qué debes traer</h2><ul><li>El enunciado o la rúbrica</li><li>Tus apuntes de clase</li><li>Lo que ya intentaste, aunque esté incompleto</li></ul><a class="btn lleno" href="/solicitud?servicio=tareas">Solicitar este servicio</a></aside>
-</div></section>
-<section><h2>Otros servicios</h2><ul class="enlaces"><li><a href="/servicio-practicas"><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="6.500" cy="6.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/></svg></span><span>Prácticas y Laboratorios</span></a></li><li><a href="/servicio-examenes"><span class="icon r-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></span><span>Exámenes y Evaluaciones</span></a></li><li><a href="/servicio-tesis"><span class="icon g-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Tesis y Trabajos de Grado</span></a></li><li><a href="/servicio-monograficos"><span class="icon y-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><span>Monográficos y Proyectos Finales</span></a></li><li><a href="/servicio-ensayos"><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="6.500" cy="6.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/></svg></span><span>Ensayos / Normas APA &amp; Metodología</span></a></li></ul></section>
+<header class="cab">
+<div><a class="volver" href="/servicios" data-volver><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Volver</a>
+<h1>Tareas y Asignaciones<span class="acento">.</span></h1><p class="intro">Trae el enunciado y lo que ya intentaste. Buscamos dónde te trabaste y lo trabajamos contigo.</p></div>
+<div class="losa y-bg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></div>
+</header>
+<section class="primero lateral">
+<div><h2>Elige lo que necesitas</h2><p>Toca una opción y la llevas marcada a Contacto.</p>
+<ul class="opciones"><li><a href="/solicitud?servicio=tareas&amp;opcion=0">Cuestionario o guía de estudio</a></li><li><a href="/solicitud?servicio=tareas&amp;opcion=1">Ejercicios numéricos</a></li><li><a href="/solicitud?servicio=tareas&amp;opcion=2">Investigación corta</a></li><li><a href="/solicitud?servicio=tareas&amp;opcion=3">Foro académico</a></li><li><a href="/solicitud?servicio=tareas&amp;opcion=4">Revisar mi borrador</a></li><li><a href="/solicitud?servicio=tareas&amp;opcion=5">Entender la rúbrica</a></li></ul>
+<h2>Qué hacemos contigo</h2><ol class="hechos"><li>Leemos juntos el enunciado: qué te piden y con qué datos</li><li>Resolvemos ejercicios parecidos como modelo</li><li>Comentamos tu procedimiento antes de que entregues</li></ol></div>
+<aside class="card"><h2>Qué debes traer</h2><ul><li>El enunciado o la rúbrica</li><li>Tus apuntes de clase</li><li>Lo que ya intentaste, aunque esté incompleto</li></ul></aside>
+</section>
+<section class="sigue"><h2>Sigue por aquí</h2><ul class="enlaces"><li><a href="/materias"><span class="icon g-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Todas las materias<small>Busca de qué materia es tu tarea</small></span></a></li><li><a href="/servicio-practicas"><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="6.500" cy="6.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/></svg></span><span>Prácticas y Laboratorios<small>Si tu asignación lleva datos o laboratorio</small></span></a></li><li><a href="/guia-normas-apa-7"><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="6.500" cy="6.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/></svg></span><span>Normas APA 7 sin enredos<small>Para entregar con buen formato</small></span></a></li></ul></section>
+<section class="cierre"><div><h2>¿Tienes una tarea pendiente<span class="acento">?</span></h2><p>Dinos cuál es y para cuándo.</p></div><a class="btn lleno" href="/solicitud?servicio=tareas">Ir a contacto</a></section>
 </main>
 <footer></footer>
-<script src="/js/comun.js?v=20261229v8"></script>
+<script src="/js/comun.js?v=20261229v9"></script>
 </body>
 </html>

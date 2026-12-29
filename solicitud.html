@@ -4,37 +4,50 @@
 <meta charset="utf-8">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-TMRFDDPM');</script>
 <title>Contacto | Tutorías Universitarias</title>
-<meta name="description" content="Solicita tu tutoría: cuéntanos la materia, el tema y tu fecha.">
+<meta name="description" content="Elige el servicio y lo que necesitas, y prepara tu mensaje de WhatsApp.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://tutoriasuniversitarias.com/solicitud">
 <meta property="og:title" content="Contacto | Tutorías Universitarias">
-<meta property="og:description" content="Solicita tu tutoría: cuéntanos la materia, el tema y tu fecha.">
+<meta property="og:description" content="Elige el servicio y lo que necesitas, y prepara tu mensaje de WhatsApp.">
 <meta property="og:url" content="https://tutoriasuniversitarias.com/solicitud">
 <meta property="og:locale" content="es_DO">
 <link rel="icon" href="/assets/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=20261229v8">
+<link rel="stylesheet" href="/css/styles.css?v=20261229v9">
 </head>
-<body data-pagina="contacto">
+<body class="tono-y" data-pagina="contacto">
 <main id="contenido">
-<section><div class="cab"><h1>Solicita tu tutoría<span class="r">.</span></h1><p class="intro">Completa los datos y preparamos el mensaje de WhatsApp para que nos lo envíes.</p></div>
-<div class="lateral">
-<form id="form" class="card">
-<label class="ancho">Nombre<input id="nombre" autocomplete="given-name" required></label>
-<label>Tipo de ayuda<select id="tipo"><option value="tareas">Tarea</option><option value="practicas">Práctica o laboratorio</option><option value="examenes">Preparación de examen</option><option value="tesis">Tesis</option><option value="monograficos">Monográfico o proyecto final</option><option value="ensayos">Ensayo o normas APA</option></select></label>
+<header class="cab">
+<div><a class="volver" href="/" data-volver><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Volver</a>
+<h1>Solicita tu tutoría<span class="acento">.</span></h1><p class="intro">Elige y completa. Si sales a mirar otra página, al volver encuentras todo como lo dejaste.</p></div>
+<div class="losa y-bg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></div>
+</header>
+<section class="primero lateral">
+<form id="form">
+<fieldset><legend><span class="num y-bg">1</span>¿Qué servicio necesitas?</legend><div class="servicios"><label class="y"><input type="radio" name="servicio" value="tareas" required><span class="icon y-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><span>Tarea</span></label><label class="b"><input type="radio" name="servicio" value="practicas" required><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="6.500" cy="6.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/></svg></span><span>Práctica o laboratorio</span></label><label class="r"><input type="radio" name="servicio" value="examenes" required><span class="icon r-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></span><span>Preparación de examen</span></label><label class="g"><input type="radio" name="servicio" value="tesis" required><span class="icon g-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Tesis</span></label><label class="y"><input type="radio" name="servicio" value="monograficos" required><span class="icon y-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><span>Monográfico o proyecto</span></label><label class="b"><input type="radio" name="servicio" value="ensayos" required><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="6.500" cy="6.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/></svg></span><span>Ensayo o normas APA</span></label></div></fieldset>
+<fieldset id="especifico" hidden><legend><span class="num b-bg">2</span><span id="pregunta"></span></legend><p>Marca una o varias.</p>
+<div class="marcas" data-servicio="tareas" data-pregunta="¿Con qué tipo de tarea?" data-fecha="¿Para cuándo es?" data-ayuda="Ej.: no entiendo la pregunta 3 y quiero revisar cómo planteé la 4" hidden><label><input type="checkbox" value="Cuestionario o guía de estudio"><span>Cuestionario o guía de estudio</span></label><label><input type="checkbox" value="Ejercicios numéricos"><span>Ejercicios numéricos</span></label><label><input type="checkbox" value="Investigación corta"><span>Investigación corta</span></label><label><input type="checkbox" value="Foro académico"><span>Foro académico</span></label><label><input type="checkbox" value="Revisar mi borrador"><span>Revisar mi borrador</span></label><label><input type="checkbox" value="Entender la rúbrica"><span>Entender la rúbrica</span></label></div>
+<div class="marcas" data-servicio="practicas" data-pregunta="¿Qué parte de la práctica?" data-fecha="¿Cuándo se entrega?" data-ayuda="Ej.: mis resultados no coinciden con los de la guía" hidden><label><input type="checkbox" value="Entender el método"><span>Entender el método</span></label><label><input type="checkbox" value="Revisar mis cálculos"><span>Revisar mis cálculos</span></label><label><input type="checkbox" value="Tablas y gráficos"><span>Tablas y gráficos</span></label><label><input type="checkbox" value="Interpretar resultados"><span>Interpretar resultados</span></label><label><input type="checkbox" value="Ordenar mi informe"><span>Ordenar mi informe</span></label><label><input type="checkbox" value="Dudas de código"><span>Dudas de código</span></label></div>
+<div class="marcas" data-servicio="examenes" data-pregunta="¿Cómo quieres prepararte?" data-fecha="¿Cuándo es el examen?" data-ayuda="Ej.: entran los capítulos 4 al 7 y me cuestan las integrales por partes" hidden><label><input type="checkbox" value="Repasar un tema"><span>Repasar un tema</span></label><label><input type="checkbox" value="Plan de estudio por días"><span>Plan de estudio por días</span></label><label><input type="checkbox" value="Simulacro con tiempo límite"><span>Simulacro con tiempo límite</span></label><label><input type="checkbox" value="Entender errores de un examen ya corregido"><span>Entender errores de un examen ya corregido</span></label></div>
+<div class="marcas" data-servicio="tesis" data-pregunta="¿En qué parte vas?" data-fecha="¿Cuál es tu próxima fecha?" data-ayuda="Ej.: mi asesor pidió delimitar mejor el problema" hidden><label><input type="checkbox" value="Tema y anteproyecto"><span>Tema y anteproyecto</span></label><label><input type="checkbox" value="Planteamiento y objetivos"><span>Planteamiento y objetivos</span></label><label><input type="checkbox" value="Marco teórico"><span>Marco teórico</span></label><label><input type="checkbox" value="Metodología e instrumentos"><span>Metodología e instrumentos</span></label><label><input type="checkbox" value="Análisis de datos"><span>Análisis de datos</span></label><label><input type="checkbox" value="Correcciones del jurado"><span>Correcciones del jurado</span></label><label><input type="checkbox" value="Ensayar la defensa"><span>Ensayar la defensa</span></label></div>
+<div class="marcas" data-servicio="monograficos" data-pregunta="¿Qué quieres trabajar?" data-fecha="¿Cuándo entregas?" data-ayuda="Ej.: tengo el tema, pero no sé cómo dividirlo" hidden><label><input type="checkbox" value="Delimitar el tema"><span>Delimitar el tema</span></label><label><input type="checkbox" value="Armar el índice"><span>Armar el índice</span></label><label><input type="checkbox" value="Estudio de caso"><span>Estudio de caso</span></label><label><input type="checkbox" value="Plan de negocio"><span>Plan de negocio</span></label><label><input type="checkbox" value="Organizar mis avances"><span>Organizar mis avances</span></label><label><input type="checkbox" value="Revisar estilo y estructura"><span>Revisar estilo y estructura</span></label></div>
+<div class="marcas" data-servicio="ensayos" data-pregunta="¿Qué quieres mejorar?" data-fecha="¿Para cuándo es?" data-ayuda="Ej.: mi profesor dice que no se entiende mi tesis" hidden><label><input type="checkbox" value="Argumento y estructura"><span>Argumento y estructura</span></label><label><input type="checkbox" value="Redacción y cohesión"><span>Redacción y cohesión</span></label><label><input type="checkbox" value="Formato APA 7"><span>Formato APA 7</span></label><label><input type="checkbox" value="Formato IEEE o Vancouver"><span>Formato IEEE o Vancouver</span></label><label><input type="checkbox" value="Citas y referencias"><span>Citas y referencias</span></label></div></fieldset>
+<fieldset id="datos" hidden><legend><span class="num g-bg">3</span>Cuéntanos de ti</legend><div class="campos">
+<label>Nombre<input id="nombre" autocomplete="given-name" required></label>
 <label>Materia o tema<input id="materia" required></label>
 <label>Nivel<select id="nivel"><option>Grado</option><option>Postgrado</option><option>Maestría</option><option>Otro</option></select></label>
-<label>Fecha límite o del examen<input id="fecha" type="date"></label>
-<label class="ancho">¿Qué necesitas entender o revisar?<textarea id="detalles" rows="4" required></textarea></label>
-<button class="btn lleno ancho" type="submit">Preparar mensaje</button>
-<div class="ancho salida" id="salida" role="status" hidden><strong>Tu mensaje está listo. Falta enviarlo:</strong><p id="mensaje"></p>
+<label><span id="fechaTexto">¿Para cuándo es?</span><input id="fecha" type="date"></label>
+<label class="ancho">Explícanos tu duda<textarea id="detalles" rows="4" required></textarea></label>
+</div><div class="row"><button class="btn lleno" type="submit">Preparar mensaje</button><button class="btn" type="button" id="borrar">Borrar todo</button></div></fieldset>
+<div class="salida" id="salida" role="status" hidden><strong>Tu mensaje está listo. Falta enviarlo:</strong><p id="mensaje"></p>
 <div class="row"><a class="btn lleno" id="wa" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn" type="button" id="copiar">Copiar mensaje</button></div></div>
 </form>
-<aside><h2>Qué pasa después</h2><ol class="hechos"><li>Abres WhatsApp con el mensaje listo y lo envías. Ahí puedes adjuntar fotos o archivos.</li><li>Te respondemos con el presupuesto y el horario.</li><li>Si te conviene, acordamos la primera sesión.</li></ol><p>¿Prefieres escribir directo?<br><a href="https://wa.me/18492701295">+1 849 270 1295</a></p></aside>
-</div></section>
+<aside><h2>Después de enviarlo</h2><p>Nos llega por WhatsApp. Te contestamos ahí mismo con el precio y los horarios.</p><p>¿Prefieres escribir directo?<br><a href="https://wa.me/18492701295">+1 849 270 1295</a></p></aside>
+</section>
+<section class="sigue"><h2>Sigue por aquí</h2><ul class="enlaces"><li><a href="/servicios"><span class="icon y-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><span>Servicios<small>Compara antes de elegir</small></span></a></li><li><a href="/materias"><span class="icon g-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Todas las materias<small>Busca tu materia</small></span></a></li><li><a href="/preguntas"><span class="icon r-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></span><span>Preguntas<small>Resuelve una duda rápida</small></span></a></li></ul></section>
 </main>
 <footer></footer>
-<script src="/js/comun.js?v=20261229v8"></script>
-<script src="/js/solicitud.js?v=20261229v8"></script>
+<script src="/js/comun.js?v=20261229v9"></script>
+<script src="/js/solicitud.js?v=20261229v9"></script>
 </body>
 </html>

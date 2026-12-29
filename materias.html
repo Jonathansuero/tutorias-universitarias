@@ -13,19 +13,24 @@
 <meta property="og:locale" content="es_DO">
 <link rel="icon" href="/assets/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=20261229v8">
+<link rel="stylesheet" href="/css/styles.css?v=20261229v9">
 </head>
-<body data-pagina="materias">
+<body class="tono-g" data-pagina="materias">
 <main id="contenido">
-<section><div class="cab"><h1>¿De qué materia es<span class="r">?</span></h1><p class="intro">Busca o filtra por área. Toca una materia y quedará elegida en tu solicitud.</p></div>
-<input id="buscarMateria" type="search" aria-label="Buscar materia" placeholder="Cálculo, derecho, inglés">
+<header class="cab">
+<div><a class="volver" href="/" data-volver><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Volver</a>
+<h1>¿De qué materia es<span class="acento">?</span></h1><p class="intro">Búscala o filtra por área. Al tocarla, pasa a Contacto ya escrita.</p></div>
+<div class="losa g-bg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+</header>
+<section class="primero"><input id="buscarMateria" type="search" aria-label="Buscar materia" placeholder="Cálculo, derecho, inglés">
 <div class="pills filtros" id="filtrosArea" role="group" aria-label="Filtrar por área"></div>
 <div class="pills" id="materiasPills"></div>
 <p id="materiasMsg" role="status"></p></section>
-<section><h2>Conoce cómo trabajamos estas materias</h2><ul class="enlaces"><li><a href="/materia-matematicas"><span class="icon y-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><span>Matemáticas</span></a></li><li><a href="/materia-estadistica"><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="6.500" cy="6.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/></svg></span><span>Estadística</span></a></li><li><a href="/materia-contabilidad"><span class="icon g-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Contabilidad</span></a></li><li><a href="/materia-derecho"><span class="icon r-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></span><span>Derecho</span></a></li></ul></section>
+<section class="sigue"><h2>Sigue por aquí</h2><ul class="enlaces"><li><a href="/materia-matematicas"><span class="icon y-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><span>Matemáticas<small>Funciones, límites e integrales</small></span></a></li><li><a href="/materia-estadistica"><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="6.500" cy="6.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/></svg></span><span>Estadística<small>Probabilidad y pruebas de hipótesis</small></span></a></li><li><a href="/materia-contabilidad"><span class="icon g-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Contabilidad<small>Asientos y estados financieros</small></span></a></li><li><a href="/materia-derecho"><span class="icon r-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></span><span>Derecho<small>Casos, normas y argumentos</small></span></a></li></ul></section>
+<section class="cierre"><div><h2>¿No aparece la tuya<span class="acento">?</span></h2><p>Escríbela en el formulario y te decimos si podemos verla.</p></div><a class="btn lleno" href="/solicitud">Ir a contacto</a></section>
 </main>
 <footer></footer>
-<script src="/js/comun.js?v=20261229v8"></script>
-<script src="/js/materias.js?v=20261229v8"></script>
+<script src="/js/comun.js?v=20261229v9"></script>
+<script src="/js/materias.js?v=20261229v9"></script>
 </body>
 </html>

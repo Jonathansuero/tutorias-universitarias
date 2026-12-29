@@ -5,28 +5,44 @@ const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
 const ruta = p => "/" + p; // direcciones limpias, sin .html
 const $ = s => document.querySelector(s);
 const PAGINA = document.body.dataset.pagina;
-const MENU = [["inicio", "", "Inicio"], ["servicios", "servicios", "Servicios"], ["materias", "materias", "Materias"], ["metodologia", "metodologia", "Metodología"], ["guias", "guias", "Guías"], ["preguntas", "preguntas", "Preguntas"], ["contacto", "solicitud", "Contacto"]];
-const SERVICIOS = [["servicio-tareas", "Tareas"], ["servicio-practicas", "Prácticas"], ["servicio-examenes", "Exámenes"], ["servicio-tesis", "Tesis"], ["servicio-monograficos", "Monográficos"], ["servicio-ensayos", "Ensayos y APA"]];
-const li = (p, t) => `<li><a href="${ruta(p)}">${t}</a></li>`;
+const MENU = [["inicio", "", "Inicio"], ["servicios", "servicios", "Servicios"], ["metodologia", "metodologia", "Metodología"], ["confianza", "confianza", "Compromisos"], ["preguntas", "preguntas", "Preguntas"]];
+const PIE = [
+  ["Servicios", [["servicio-tareas", "Tareas"], ["servicio-practicas", "Prácticas"], ["servicio-examenes", "Exámenes"], ["servicio-tesis", "Tesis"], ["servicio-monograficos", "Monográficos"], ["servicio-ensayos", "Ensayos y APA"]]],
+  ["Materias", [["materia-matematicas", "Matemáticas"], ["materia-estadistica", "Estadística"], ["materia-contabilidad", "Contabilidad"], ["materia-derecho", "Derecho"], ["materias", "Ver todas"]]],
+  ["Guías gratuitas", [["guia-normas-apa-7", "Normas APA 7"], ["guia-como-hacer-un-monografico", "Hacer un monográfico"], ["guia-como-plantear-una-tesis", "Plantear una tesis"], ["guias", "Ver todas"]]],
+];
+
+// Lo que la persona eligió se guarda solo en esta pestaña y se borra al cerrarla
+const recordar = (clave, valor) => { try { sessionStorage.setItem("tu-" + clave, JSON.stringify(valor)); } catch {} };
+const recordado = clave => { try { return JSON.parse(sessionStorage.getItem("tu-" + clave)); } catch { return null; } };
 
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="navbar">
 <a class="brand" href="${ruta("")}"><img src="/assets/logo.svg" width="46" height="46" alt=""><span>Tutorías <strong>Universitarias</strong></span></a>
 <nav id="navLinks" aria-label="Principal">${MENU.map(([id, p, t]) => `<a href="${ruta(p)}"${id === PAGINA ? ' class="activo" aria-current="page"' : ""}>${t}</a>`).join("")}
 <button id="temaBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17A8.500 8.500 0 0 0 12 3.500z" fill="currentColor"/></svg><span></span></button></nav>
-<a class="btn" href="${ruta("solicitud")}">Solicitar</a>
+<a class="btn${PAGINA === "contacto" ? " lleno" : ""}" id="irContacto" href="${ruta("solicitud")}"${PAGINA === "contacto" ? ' aria-current="page"' : ""}>Contacto</a>
 <button id="menuToggle" class="icono" type="button" aria-label="Menú" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
 </header>`);
 $("footer").innerHTML = `
 <div class="pie-marca"><img src="/assets/logo.svg" width="60" height="60" alt=""><p class="nombre">Tutorías Universitarias<span class="r">.</span></p>
-<p>Tareas, prácticas, exámenes, tesis y monográficos: apoyo en todo tipo de trabajo universitario.</p></div>
-<div class="pie-listas">
-<div><h2>Páginas</h2><ul>${MENU.slice(1, 6).map(([, p, t]) => li(p, t)).join("")}</ul></div>
-<div><h2>Servicios</h2><ul>${SERVICIOS.map(([p, t]) => li(p, t)).join("")}</ul></div>
-<div><h2>Contacto</h2><ul>${li("solicitud", "Solicitar tutoría")}<li><a href="${waLink("¡Hola! Quiero información sobre una tutoría.")}">WhatsApp</a></li>${li("confianza", "Nuestros compromisos")}</ul></div>
-</div>`;
+<p><a href="${waLink("¡Hola! Quiero información sobre una tutoría.")}">WhatsApp: +1 849 270 1295</a></p></div>
+<div class="pie-listas">${PIE.map(([t, xs]) => `<div><h2>${t}</h2><ul>${xs.map(([p, n]) => `<li><a href="${ruta(p)}"${location.pathname.endsWith(ruta(p)) ? ' aria-current="page"' : ""}>${n}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
 document.body.insertAdjacentHTML("beforeend", `<a id="waFlotante" href="${waLink("¡Hola! Quiero información sobre una tutoría.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19z"/></svg><span>WhatsApp</span></a>`);
+
+// Volver: regresa a la página anterior tal como estaba; si no hay anterior, usa el enlace
+for (const a of document.querySelectorAll("[data-volver]")) a.onclick = e => {
+  let interna = false;
+  try { interna = new URL(document.referrer).origin === location.origin; } catch {}
+  if (interna && history.length > 1) { e.preventDefault(); history.back(); }
+};
+
+// Desde un servicio o materia, Contacto ya lo lleva elegido, salvo que la persona eligiera otro antes
+$("#irContacto").onclick = () => {
+  const p = document.body.dataset.pedido, antes = recordado("solicitud") || {};
+  $("#irContacto").href = ruta("solicitud" + (p && !antes[p.split("=")[0]] ? "?" + p : ""));
+};
 
 // Menú en celular y tableta: se cierra con Escape o al tocar fuera
 const abrirMenu = si => { $("#navLinks").classList.toggle("active", si); $("#menuToggle").setAttribute("aria-expanded", si); };
@@ -83,7 +99,7 @@ const SUBSITIOS = { tareas: ["Tareas", "y"], practicas: ["Prácticas", "b"], exa
 const sub = location.hostname.split(".")[0];
 if (SUBSITIOS[sub] && location.hostname.endsWith("tutoriasuniversitarias.com")) {
   const [nombre, color] = SUBSITIOS[sub];
-  document.documentElement.style.setProperty("--acento", `var(--${color})`);
+  document.documentElement.style.setProperty("--marca", `var(--${color})`);
   $(".brand strong").textContent = nombre;
   if (PAGINA === "inicio") document.title = `${nombre} | Tutorías Universitarias`;
 }

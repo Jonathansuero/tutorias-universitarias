@@ -1,5 +1,5 @@
 /* Tutorías Universitarias. Se escribe primero para celular; los @media agregan columnas.
-   Cortes: 660 (tableta), 900 (tableta horizontal), 1180 (computadora). */
+   Cortes: 660 (tableta), 900 (tableta horizontal), 1100 (computadora). */
 
 /* --- Colores y medidas --- */
 :root{color-scheme:dark;
@@ -11,6 +11,8 @@ html[data-tema="claro"]{color-scheme:light;
  --bg:#f7f7f5;--card:#fff;--line:#deded6;--borde:#85857c;--texto:#141414;--mut:#4d5665;
  --y:#8a6400;--b:#2f4fd0;--g:#137a2a;--r:#b8321f}
 .y{color:var(--y)}.b{color:var(--b)}.g{color:var(--g)}.r{color:var(--r)}
+.tono-y{--acento:var(--y)}.tono-b{--acento:var(--b)}.tono-g{--acento:var(--g)}.tono-r{--acento:var(--r)}
+.acento{color:var(--acento)}
 .y-bg{background:#FFE270}.b-bg{background:#8BA3FF}.g-bg{background:#78F57F}.r-bg{background:#FF8577}
 
 /* --- Base --- */
@@ -32,14 +34,16 @@ main{min-height:60vh}
 section{padding-block:var(--aire) 0}
 .intro{font-size:clamp(1.0625rem,1rem + .3vw,1.2rem);max-width:62ch}
 .intro strong{color:var(--texto)}
-.cab{display:grid;gap:16px;justify-items:start;margin-bottom:clamp(28px,4vw,44px)}
+/* Encabezado de cada página: volver, título y la tecla del logo que la identifica */
+.cab{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;padding-block:20px clamp(28px,4vw,44px);border-bottom:4px solid var(--acento)}
+.cab>div:first-child{display:grid;gap:14px;justify-items:start}
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px;padding:6px 16px 6px 12px;border:1px solid var(--borde);border-radius:999px;font-weight:600;text-decoration:none}
+.volver:hover{border-color:var(--texto)}
+.volver svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.losa{display:none}
+.primero{padding-top:clamp(32px,4vw,52px)}
 main>section:first-child{padding-top:clamp(32px,5vw,64px)}
-.titulo{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between;margin-bottom:28px}
-.titulo a{font-weight:600;padding-block:8px}
 section>h2{margin-bottom:24px}h2+.intro{margin-bottom:24px}
-.migas{font-size:1rem}
-.migas a{display:inline-block;padding-block:6px}
-
 /* --- Botones --- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:2px solid var(--b);border-radius:999px;background:none;color:var(--texto);font:800 1.0625rem/1.2 var(--titulos);text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,transform .15s}
 .btn:hover{background:color-mix(in srgb,var(--b) 18%,transparent)}
@@ -53,7 +57,7 @@ section>h2{margin-bottom:24px}h2+.intro{margin-bottom:24px}
 .navbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;min-height:68px;background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{display:flex;flex:none;align-items:center;gap:10px;margin-right:auto;font:800 1.125rem/1.1 var(--titulos);text-decoration:none}
 .brand img{width:42px;flex:none}
-.brand strong{color:var(--acento)}
+.brand strong{color:var(--marca,var(--y))}
 .navbar .btn{flex:none;min-height:44px;padding:8px 18px;font-size:1rem;border-color:var(--acento)}
 .icono{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid var(--borde);border-radius:12px;background:none;color:var(--texto);cursor:pointer}
 .icono svg,#temaBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -77,6 +81,7 @@ section>h2{margin-bottom:24px}h2+.intro{margin-bottom:24px}
 .nombre{font:800 1.25rem/1.15 var(--titulos);color:var(--texto)}
 .trust{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
 .trust li{display:grid;gap:2px;align-content:start;padding-left:14px;border-left:4px solid currentColor}
+.trust.tres{grid-template-columns:1fr;margin-top:0;padding-top:0;border:0}
 .trust b{font:800 1.0625rem/1.25 var(--titulos);color:var(--texto)}
 .trust span{color:var(--mut);font-size:1rem;line-height:1.4}
 
@@ -91,9 +96,9 @@ a.tarjeta:hover{border-color:var(--borde)}
 .tarjeta>strong{grid-column:2;margin-top:8px}
 .icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:none}
 .icon svg{width:26px;height:26px;fill:none;stroke:#111;stroke-width:3.6;stroke-linecap:round}
-.tarjeta li,.card li,.lateral div>ul li{position:relative;padding-left:20px}
-.tarjeta li+li,.card li+li,.lateral div>ul li+li{margin-top:6px}
-.tarjeta li::before,.card li::before,.lateral div>ul li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acento)}
+.tarjeta li,.card li,.lateral div>ul:not([class]) li{position:relative;padding-left:20px}
+.tarjeta li+li,.card li+li,.lateral div>ul:not([class]) li+li{margin-top:6px}
+.tarjeta li::before,.card li::before,.lateral div>ul:not([class]) li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acento)}
 
 /* Carrusel táctil: celular y tableta. En computadora se ven todas las tarjetas. */
 .carrusel-nav{display:none}
@@ -109,13 +114,22 @@ a.tarjeta:hover{border-color:var(--borde)}
 }
 
 /* --- Pasos, enlaces y listas --- */
-.pasos{display:grid;gap:24px}
-.pasos li{display:flex;gap:16px}
 .num{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;color:#111;font:800 1.25rem/1 var(--titulos)}
-.pasos h2,.pasos h3{font-size:1.3rem;margin-bottom:6px}
+.ruta{display:grid;gap:36px}
+.ruta>li{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center}
+.ruta h2{font-size:1.5rem}
+.ruta div{grid-column:1/-1;display:grid;gap:14px}
+.ruta b,.ruta p{display:block}.ruta b{color:var(--texto)}
+.opciones{display:flex;flex-wrap:wrap;gap:10px}
+.opciones a{display:flex;align-items:center;min-height:46px;padding:9px 18px;border:2px solid var(--acento);border-radius:14px;font-weight:600;line-height:1.25;text-decoration:none}
+.opciones a:hover{background:color-mix(in srgb,var(--acento) 18%,transparent)}
+dt{font:700 1.25rem/1.2 var(--titulos);padding-left:16px;border-left:4px solid var(--g)}
+dd{margin:4px 0 24px;padding-left:20px;color:var(--mut)}
+.no dt{border-color:var(--r)}
 .enlaces{display:grid;gap:10px}
 .enlaces a{display:flex;align-items:center;gap:14px;height:100%;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:700 1.125rem/1.2 var(--titulos);text-decoration:none}
 .enlaces a:hover{border-color:var(--borde)}
+.enlaces small{display:block;margin-top:3px;font:400 1rem/1.35 Inter,system-ui,sans-serif;color:var(--mut)}
 .enlaces .icon{width:40px;height:40px;border-radius:12px}.enlaces svg{width:22px;height:22px}
 .hechos{counter-reset:n;display:grid;gap:14px}
 .hechos li{counter-increment:n;display:flex;gap:14px}
@@ -123,9 +137,11 @@ a.tarjeta:hover{border-color:var(--borde)}
 
 /* --- Contenido con columna lateral --- */
 .lateral{display:grid;gap:36px}
+.lateral aside p a{color:var(--texto);font-weight:600}
 .lateral>div>*+*{margin-top:18px}
 .lateral>div>*+h2{margin-top:34px}
 .lateral h2{font-size:1.5rem}
+.lateral div>.hechos+h2,.lateral div>ul+h2{margin-top:38px}
 .card{padding:22px;border:1px solid var(--line);border-radius:var(--radio);background:var(--card)}
 .lateral aside{display:grid;gap:18px;align-content:start}
 .guia article{max-width:66ch}
@@ -137,10 +153,7 @@ a.tarjeta:hover{border-color:var(--borde)}
 .indice strong{font:800 1.125rem/1.2 var(--titulos)}
 .indice a{display:block;padding:7px 0}
 
-/* --- Ejercicio, preguntas y cierre --- */
-.ejercicio{display:grid;gap:10px}
-.ejercicio li{display:grid;gap:6px 28px;align-items:center;padding:16px 20px;border-radius:16px;color:#111}
-.ejercicio b{font-size:1.25rem;line-height:1.35}
+/* --- Preguntas y cierre --- */
 .faq{display:grid;gap:10px}
 details{border:1px solid var(--line);border-radius:16px;background:var(--card)}
 summary{position:relative;padding:17px 56px 17px 18px;font:700 1.125rem/1.3 var(--titulos);cursor:pointer;list-style:none}
@@ -148,6 +161,7 @@ summary::-webkit-details-marker{display:none}
 summary::before,summary::after{content:"";position:absolute;right:20px;top:50%;width:16px;height:3px;margin-top:-1px;border-radius:3px;background:var(--acento)}
 summary::after{transform:rotate(90deg);transition:transform .15s}
 details[open] summary::after{transform:none}
+details p a{color:var(--texto)}
 details p{padding:0 18px 18px;max-width:68ch}
 .cierre{display:grid;gap:22px;margin-top:var(--aire);padding-block:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
 .cierre h2{margin-bottom:8px}
@@ -163,8 +177,24 @@ details p{padding:0 18px 18px;max-width:68ch}
 #materiasMsg{margin-top:18px}
 
 /* --- Formulario --- */
-form{display:grid;gap:18px;align-content:start}
-label{display:grid;gap:7px;align-content:start;font-weight:600}
+form{display:grid;gap:36px;align-content:start}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:0;font:800 1.5rem/1.15 var(--titulos)}
+.servicios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.servicios label{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:112px;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--card);font:700 1.0625rem/1.2 var(--titulos);cursor:pointer}
+.servicios span:last-child{color:var(--texto)}
+.servicios label:hover{border-color:var(--borde)}
+.servicios label:has(:checked){border-color:currentColor;background:color-mix(in srgb,currentColor 14%,var(--card))}
+.servicios input,.marcas input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.servicios .icon{width:40px;height:40px;border-radius:12px}.servicios .icon svg{width:22px;height:22px}
+.marcas{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.marcas label{position:relative;display:flex;align-items:center;min-height:46px;padding:9px 16px;border:1px solid var(--borde);border-radius:14px;line-height:1.25;cursor:pointer}
+.marcas label::before{content:"";flex:none;width:18px;height:18px;margin-right:10px;border:2px solid var(--borde);border-radius:5px}
+.marcas label:has(:checked){border-color:var(--acento);background:color-mix(in srgb,var(--acento) 14%,transparent)}
+.marcas label:has(:checked)::before{border-color:var(--acento);background:var(--acento);box-shadow:inset 0 0 0 3px var(--bg)}
+label:has(:focus-visible):is(.servicios *,.marcas *){outline:3px solid var(--b);outline-offset:3px}
+.campos{display:grid;gap:18px;margin-bottom:22px}
+.campos label{display:grid;gap:7px;align-content:start;font-weight:600}
 input,select,textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid var(--borde);border-radius:12px;background:var(--bg);color:var(--texto);font:inherit;font-weight:400}
 input::placeholder{color:var(--mut);opacity:1}
 textarea{resize:vertical;min-height:130px}
@@ -178,6 +208,7 @@ footer{display:grid;gap:32px;margin-top:var(--aire);padding-block:44px 104px;bor
 .pie-listas{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
 footer h2{font-size:1.125rem;margin-bottom:6px}
 footer li a{display:block;padding:7px 0;color:var(--mut);text-decoration:none}
+footer li [aria-current]{color:var(--texto);font-weight:600}
 footer li a:hover{color:var(--texto);text-decoration:underline}
 #waFlotante{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;display:flex;align-items:center;justify-content:center;gap:9px;min-width:54px;height:54px;border-radius:999px;background:#25d366;color:#111;font:800 1.0625rem/1 var(--titulos);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #waFlotante span{display:none}
@@ -188,16 +219,17 @@ body[data-pagina="contacto"] #waFlotante{display:none}
 
 @media(min-width:660px){
  .row{width:auto}.row .btn{flex:none}
- .grid:not(.carrusel),.enlaces,.pasos,form{grid-template-columns:1fr 1fr}
+ .grid:not(.carrusel),.enlaces,.campos,.ruta div{grid-template-columns:1fr 1fr}
  .ancho{grid-column:1/-1}
- .ejercicio li{grid-template-columns:1fr 1fr}
  .hero-card{gap:24px;padding:18px}.hero-card img{width:110px}
  .card{padding:26px}
  .brand{font-size:1.3rem}.brand img{width:46px}
- .pie-listas{grid-template-columns:repeat(3,1fr)}
+ .pie-listas,.servicios{grid-template-columns:repeat(3,1fr)}
 }
 @media(min-width:760px){
- .trust{grid-template-columns:repeat(4,1fr)}
+ .trust{grid-template-columns:repeat(4,1fr)}.trust.tres{grid-template-columns:repeat(3,1fr)}
+ .losa{display:grid;place-items:center;flex:none;width:clamp(120px,15vw,184px);aspect-ratio:1;border-radius:20%}
+ .losa svg{width:56%;fill:none;stroke:#111;stroke-width:3.4;stroke-linecap:round}
  #waFlotante{padding-inline:20px}#waFlotante span{display:inline}
  .cierre{grid-template-columns:1fr auto;align-items:center}
 }
@@ -211,16 +243,18 @@ body[data-pagina="contacto"] #waFlotante{display:none}
  .tarjeta>strong{grid-column:1;margin:0}
  .icon{width:58px;height:58px;border-radius:17px}.icon svg{width:32px;height:32px}
  .enlaces{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
- .pasos{grid-template-columns:repeat(4,1fr);gap:28px}
- .pasos li{display:grid;align-content:start}
+ .ruta{gap:0}
+ .ruta>li{grid-template-columns:auto 1fr 2.2fr;gap:24px;padding-block:26px;border-bottom:1px solid var(--line)}
+ .ruta>li:first-child{padding-top:0}.ruta>li:last-child{border:0;padding-bottom:0}
+ .ruta div{grid-column:3;gap:32px}
+ .pareja{grid-template-columns:1fr 1fr!important}
  .lateral{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:56px;align-items:start}
  .lateral aside:not(form+aside),.indice{position:sticky;top:96px}
  .indice{order:0}
  .partida{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:start}
- .partida .titulo{display:grid;justify-content:start}
  footer{grid-template-columns:1fr 1.7fr;gap:56px}
 }
-@media(min-width:1180px){
+@media(min-width:1100px){
  .navbar{min-height:76px;gap:14px}
  #menuToggle{display:none}
  #navLinks{display:flex;position:static;gap:22px;max-height:none;overflow:visible;padding:0;margin-right:10px;border:0}

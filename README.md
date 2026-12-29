@@ -4,13 +4,18 @@ Web de [tutoriasuniversitarias.com](https://tutoriasuniversitarias.com). HTML, C
 
 | Archivo | Qué es |
 |---|---|
-| `index.html`, `servicios.html`, `materias.html`, `metodologia.html`, `guias.html`, `preguntas.html`, `solicitud.html` | Las páginas del menú |
-| `servicio-*.html`, `materia-*.html`, `guia-*.html` | Una página por servicio, materia y guía |
-| `js/comun.js` | Menú, pie, tema claro u oscuro y número de WhatsApp |
-| `js/materias.js` | Lista de materias |
-| `js/solicitud.js` | Formulario: prepara el mensaje de WhatsApp |
+| `index.html`, `servicios.html`, `metodologia.html`, `confianza.html`, `preguntas.html`, `solicitud.html` | Las páginas del menú (`solicitud` es Contacto) |
+| `servicio-*.html` | Una página por servicio; sus opciones enlazan a Contacto ya marcadas |
+| `materias.html`, `materia-*.html`, `guias.html`, `guia-*.html` | Se llega desde el final de cada página |
+| `js/comun.js` | Menú, pie, botón Volver, tema y número de WhatsApp |
+| `js/materias.js` | Lista de materias y buscador |
+| `js/solicitud.js` | Contacto: opciones por servicio y mensaje de WhatsApp |
 | `css/styles.css` | Colores y diseño |
 | `nginx.conf`, `Dockerfile`, `tools/` | Servidor |
+
+Las opciones de cada servicio están en dos sitios: `servicio-*.html` y `solicitud.html`. El número en `?opcion=` es su orden, desde 0, así que cámbialas en los dos.
+
+Lo que elige la persona se guarda en `sessionStorage`: solo en su pestaña, hasta que la cierra.
 
 Direcciones limpias: `/servicios` muestra `servicios.html`. Lo hace `nginx.conf`, así que para verla en tu computadora usa Docker:
 
