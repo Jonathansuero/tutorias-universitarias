@@ -4,7 +4,7 @@ Web de [tutoriasuniversitarias.com](https://tutoriasuniversitarias.com). HTML, C
 
 | Archivo | Qué es |
 |---|---|
-| `index.html`, `servicios.html`, `metodologia.html`, `confianza.html`, `preguntas.html`, `solicitud.html` | Las páginas del menú (`solicitud` es Contacto) |
+| `index.html`, `nosotros.html`, `servicios.html`, `metodologia.html`, `confianza.html`, `preguntas.html`, `solicitud.html` | Las páginas del menú (`solicitud` es Contacto) |
 | `servicio-*.html` | Una página por servicio; sus opciones pasan a Contacto ya marcadas |
 | `materia-*.html`, `guias.html`, `guia-*.html` | Se llega desde el final de cada página |
 | `js/comun.js` | Botón Volver, tema, carrusel y botón de WhatsApp (menú y pie están en cada HTML) |

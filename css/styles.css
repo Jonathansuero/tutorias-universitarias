@@ -138,6 +138,10 @@ a.tarjeta:hover{border-color:var(--borde)}
 .ruta li{position:relative;display:grid;gap:14px;align-content:start;justify-items:start;padding:22px;border:1px solid var(--line);border-radius:var(--radio)}
 .ruta h2{font-size:1.5rem}
 .ruta div{display:grid;gap:12px}
+.casos{margin-top:28px;text-align:left}.casos li{background:var(--card)}.casos h3{font-size:1.35rem}.casos div{align-content:space-between;height:100%}
+.casos a,.trust a{color:var(--texto);font-weight:600}.casos a{padding-block:8px}
+.mundo{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:22px;border:2px solid var(--acento);border-radius:20px;background:var(--bg)}.mundo>div{flex:1 1 230px}
+.nosotros{display:grid;gap:28px}.nosotros h2{font-size:1.6rem;margin-bottom:12px}
 .ruta b,.ruta p{display:block}.ruta b{color:var(--texto)}
 .numero{position:absolute;top:18px;right:24px;font:800 3.500rem/1 var(--titulos);color:var(--texto);opacity:.14}
 .pareja{display:grid;gap:36px}
@@ -295,7 +299,7 @@ body[data-pagina="contacto"] #waFlotante{display:none}
  .cierre{grid-template-columns:1fr auto;align-items:center}
 }
 @media(min-width:900px){
- .ruta,.pareja{grid-template-columns:1fr 1fr;gap:20px}.pareja{gap:40px}.ruta li{padding:28px}
+ .ruta,.pareja,.nosotros{grid-template-columns:1fr 1fr;gap:20px}.nosotros{gap:36px 48px}.mundo{grid-column:1/-1}.pareja{gap:40px}.ruta li{padding:28px}
  .hero{grid-template-columns:1.5fr 1fr;gap:56px}
  .hero-card{display:grid;justify-items:center;gap:20px;padding:36px 28px;text-align:center;border-radius:32px}
  .hero-card img{width:min(280px,100%)}.nombre{font-size:1.5rem}
@@ -320,3 +324,4 @@ body[data-pagina="contacto"] #waFlotante{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.navbar,#avance,#flotantes,#tutor,.cierre,footer{display:none}}
+@media(min-width:1100px) and (max-width:1219px){#navLinks{gap:13px;margin-right:4px}#navLinks a{font-size:.95rem}.brand{font-size:1.1rem}}
