@@ -12,6 +12,7 @@ formulario.addEventListener("input", contar);
 $("#quitarOpciones").onclick = () => { for (const c of casillas) c.checked = false; contar(); casillas[0].focus(); };
 formulario.addEventListener("submit", e => {
   e.preventDefault();
+  medir("servicio_continuar", { servicio: formulario.dataset.servicio });
   // El texto no va en la dirección, por privacidad; Contacto lo lee una vez y lo borra
   try { sessionStorage.setItem("tu-libre", $("#libre").value); } catch {}
   location.href = ruta("solicitud?servicio=" + formulario.dataset.servicio + elegidas().map(c => "&opcion=" + c.value).join(""));

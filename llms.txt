@@ -17,6 +17,7 @@
 - [Tesis y trabajos de grado](https://tutoriasuniversitarias.com/servicio-tesis): anteproyecto, planteamiento, marco teórico, metodología, análisis y defensa.
 - [Monográficos y proyectos finales](https://tutoriasuniversitarias.com/servicio-monograficos): estructura, redacción académica, estudio de caso y entregas parciales.
 - [Ensayos y normas APA](https://tutoriasuniversitarias.com/servicio-ensayos): redacción, corrección, citas y referencias APA 7, IEEE y Vancouver.
+- [Revisión con Turnitin](https://tutoriasuniversitarias.com/servicio-turnitin): US$24.99 por documento. Informe de similitud del propio documento del estudiante, explicación de las coincidencias y ayuda para citar. No se modifican textos para ocultar coincidencias. Servicio independiente, sin afiliación con Turnitin.
 
 ## Materias
 - [Matemáticas](https://tutoriasuniversitarias.com/materia-matematicas)
@@ -51,5 +52,6 @@
 - [Services and subjects](https://tutoriasuniversitarias.com/en/services)
 - [Exam prep tutor](https://tutoriasuniversitarias.com/en/exam-prep-tutor)
 - [Thesis tutor](https://tutoriasuniversitarias.com/en/thesis-tutor)
+- [Turnitin check](https://tutoriasuniversitarias.com/en/turnitin-check): US$24.99 per document
 - [FAQ](https://tutoriasuniversitarias.com/en/faq)
 - [Contact](https://tutoriasuniversitarias.com/en/contact)

@@ -6,16 +6,17 @@ const CHAT = window.CHAT_EN || {}; // vacío en español
 const TEMAS = CHAT.temas || [
   ["saludo", "hola|buenas|buenos dias|saludos|que tal", "¡Hola! 👋 Pregúntame por los servicios, el precio, cómo trabajamos o qué debes enviar.", []],
   ["gracias", "gracias|perfecto|excelente|adios|hasta luego", "¡Con gusto! 🙌 Cuando quieras empezar, pide tu tutoría en Contacto.", [PEDIR]],
-  ["servicios", "servicio|servicios|que hacen|que ofrecen|en que ayudan|me ayudan|ayuda|necesito ayuda", "📚 Damos tutorías para tareas, prácticas, exámenes, tesis, monográficos y ensayos. ¿Cuál es tu caso?", [["Ver los servicios", "servicios"]]],
+  ["servicios", "servicio|servicios|que hacen|que ofrecen|en que ayudan|me ayudan|ayuda|necesito ayuda", "📚 Damos tutorías para tareas, prácticas, exámenes, tesis, monográficos y ensayos, y hacemos revisión con Turnitin. ¿Cuál es tu caso?", [["Ver los servicios", "servicios"]]],
   ["nosotros", "quienes son|quien eres|quienes somos|nosotros|sobre ustedes|que es tutorias universitarias|de que trata|emprendimiento|empresa|otro pais|que pais|que paises|extranjero|fuera del pais|internacional|mundial", "👥 Somos una empresa dominicana de tutorías en línea y atendemos a universitarios de todo el mundo. Te ayudamos a entender lo que te tiene trabado y a seguir por tu cuenta.", [["Conocer más", "nosotros"]]],
-  ["precio", "precio|precios|cuanto cuesta|cuanto vale|cuanto cobran|costo|cuesta|cobran|tarifa|cotizacion|cotizar|presupuesto|caro|barato", "💵 El precio depende del servicio, la materia y la fecha. Te lo decimos por WhatsApp antes de empezar, y tú decides si seguimos.", [["Pedir mi presupuesto", "solicitud"]]],
+  ["precio", "precio|precios|cuanto cuesta|cuanto vale|cuanto cobran|costo|cuesta|cobran|tarifa|cotizacion|cotizar|presupuesto|caro|barato", "💵 El precio depende del servicio, la materia y la fecha. La revisión con Turnitin cuesta US$24.99 por documento. Los demás te los decimos por WhatsApp antes de empezar, y tú decides si seguimos.", [["Pedir mi presupuesto", "solicitud"]]],
+  ["turnitin", "turnitin|similitud|plagio|antiplagio|porcentaje|coincidencias|originalidad", "🔎 La revisión con Turnitin cuesta US$24.99 por documento. Te enseñamos el informe de similitud de tu documento, te explicamos las coincidencias y te ayudamos a citar bien. No cambiamos palabras para esconderlas.", [["Revisión con Turnitin", "servicio-turnitin"]]],
   ["pago", "como pago|pagar|pago|pagos|transferencia|tarjeta de credito|paypal|deposito|reembolso", "💳 La forma de pago se acuerda por WhatsApp junto con el precio. En esta página no se paga nada.", [HABLAR]],
   ["proceso", "como trabajan|como funciona|proceso|metodologia|pasos|como es la tutoria|como son las clases|sesion", "🧭 Son cuatro pasos: nos cuentas, acordamos precio y horario, trabajamos juntos y repasamos antes de tu fecha.", [["Ver la metodología", "metodologia"]]],
   ["pedir", "como pido|como solicito|solicitar|como empiezo|empezar|reservar|agendar|cita|inscribirme|registrarme", "✍️ En Contacto eliges el servicio, marcas lo que necesitas y sale un mensaje listo para enviarnos por WhatsApp.", [PEDIR]],
   ["enviar", "que debo enviar|que envio|que mando|que necesito enviar|adjuntar|documentos|archivos|fotos|que debo traer|requisitos", "📎 Envía las instrucciones, la fecha y lo que ya tengas hecho. Cada servicio tiene su propia lista. Los archivos se adjuntan en WhatsApp.", [["Ver los servicios", "servicios"]]],
   ["fecha", "cuanto tiempo|con cuanto tiempo|anticipacion|urgente|para manana|para hoy|rapido|cuando pueden|dias antes", "⏰ Mientras antes nos escribas, más tiempo hay para practicar. Si tu fecha está cerca, escríbenos y te decimos qué alcanza a verse.", [HABLAR]],
   ["horario", "horario|horarios|a que hora|que dias|fin de semana|domingo|sabado|disponible|disponibilidad|virtual|presencial|zoom|meet|en linea|online|ubicacion|donde estan|direccion", "🗓️ El horario y la forma de vernos se acuerdan por WhatsApp según tu caso.", [HABLAR]],
-  ["compromiso", "me hacen|me haces|hacerme|haganme|hagan mi|hacen mi|hacen la tarea|hacen tareas|hacen examenes|hacer mi tarea|hacer mi examen|resuelven|resuelvan|me lo hacen|hecho por ustedes|comprar|trabajo hecho|durante el examen|en el examen|copiar|plagio|turnitin", "🤝 El trabajo lo haces tú y nosotros te acompañamos: explicamos, revisamos lo que escribes y te preparamos antes del examen. No entregamos trabajos hechos ni ayudamos durante una evaluación.", [["Ver los compromisos", "confianza"]]],
+  ["compromiso", "me hacen|me haces|hacerme|haganme|hagan mi|hacen mi|hacen la tarea|hacen tareas|hacen examenes|hacer mi tarea|hacer mi examen|resuelven|resuelvan|me lo hacen|hecho por ustedes|comprar|trabajo hecho|durante el examen|en el examen|copiar", "🤝 El trabajo lo haces tú y nosotros te acompañamos: explicamos, revisamos lo que escribes y te preparamos antes del examen. No entregamos trabajos hechos ni ayudamos durante una evaluación.", [["Ver los compromisos", "confianza"]]],
   ["nota", "garantizan|garantia|aprobar|pasar la materia|buena nota|nota|calificacion", "📈 No prometemos una nota, porque depende de ti y de tu institución. Sí te ayudamos a llegar mejor preparado.", [["Ver los compromisos", "confianza"]]],
   ["datos", "confidencial|confidencialidad|privacidad|privado|mis datos|seguro|anonimo", "🔒 Tus archivos se usan solo para tu tutoría y no se comparten con otros estudiantes. Lo que escribes en este chat no se envía a nadie.", [["Ver los compromisos", "confianza"]]],
   ["tareas", "tarea|tareas|asignacion|asignaciones|cuestionario|foro|ejercicio|ejercicios", "📝 Te explicamos la tarea, la resuelves tú y revisamos juntos tu procedimiento.", [["Tareas y asignaciones", "servicio-tareas"]]],
@@ -45,8 +46,8 @@ function responder(pregunta) {
   }
   const materia = ASIGNATURAS.find(m => p.includes(plano(m)));
   if (materia && (!mejor || ["saludo", "servicios", "materias", "tareas", "practicas", "examenes"].includes(mejor[0])))
-    return [T(`📖 Sí, damos tutorías de ${materia}. Dinos qué tema estás viendo y para cuándo lo necesitas.`, `📖 Yes, we tutor ${materia}. Tell us which topic you are on and when you need it.`), [[T("Pedir tutoría de ", "Request tutoring: ") + materia, "solicitud?materia=" + encodeURIComponent(materia)]]];
-  if (mejor) return [mejor[2], mejor[3]];
+    return [T(`📖 Sí, damos tutorías de ${materia}. Dinos qué tema estás viendo y para cuándo lo necesitas.`, `📖 Yes, we tutor ${materia}. Tell us which topic you are on and when you need it.`), [[T("Pedir tutoría de ", "Request tutoring: ") + materia, "solicitud?materia=" + encodeURIComponent(materia)]], "materia"];
+  if (mejor) return [mejor[2], mejor[3], mejor[0]];
   return [T("🤔 Esa respuesta no la tengo. Una persona puede contestarte por WhatsApp; el botón ya lleva tu pregunta escrita.", "🤔 I don't have that answer. A person can reply on WhatsApp; the button already includes your question."), [[T("Enviar mi pregunta", "Send my question"), "wa:" + pregunta]]];
 }
 
@@ -66,7 +67,8 @@ function burbuja(quien, texto, enlaces = []) {
   b.append(crear("p", "", texto));
   for (const [t, d] of enlaces) {
     const a = crear("a", "", t), wa = d.startsWith("wa");
-    a.href = wa ? waLink(d.length > 3 ? T("👋 ¡Hola! Tengo esta pregunta: ", "👋 Hi! I have this question: ") + d.slice(3) : T("👋 ¡Hola! Quiero información sobre una tutoría.", "👋 Hi! I would like information about tutoring.")) : /^(https|mailto):/.test(d) ? d : ruta(d);
+    if (wa && d.length > 3) waPrivado(a, T("👋 ¡Hola! Tengo esta pregunta: ", "👋 Hi! I have this question: ") + d.slice(3));
+    else a.href = wa ? waLink(T("👋 ¡Hola! Quiero información sobre una tutoría.", "👋 Hi! I would like information about tutoring.")) : /^(https|mailto):/.test(d) ? d : ruta(d);
     if (wa || d.startsWith("https:")) { a.target = "_blank"; a.rel = "noopener"; }
     b.append(a);
   }
@@ -80,7 +82,8 @@ function rapidas() {
   chat.append(caja);
 }
 function preguntar(texto) {
-  const [respuesta, enlaces] = responder(texto);
+  const [respuesta, enlaces, tema = "sin respuesta"] = responder(texto);
+  medir("tutor_pregunta", { tema }); // solo el tema, nunca lo que escribió
   const mia = burbuja("yo", texto);
   burbuja("tutor", respuesta, enlaces);
   rapidas();
@@ -91,6 +94,7 @@ burbuja("tutor", T("¡Hola! 👋 Soy el Tutor, un asistente automático. Te info
 rapidas();
 
 function abrirChat(si) {
+  if (si) medir("tutor_abierto");
   panel.hidden = !si;
   $("#tutorBtn").setAttribute("aria-expanded", si);
   document.body.classList.toggle("chat-abierto", si);

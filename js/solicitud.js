@@ -95,12 +95,16 @@ $("#form").addEventListener("submit", e => {
     return [`\n${e} `, b, (c[0] === "\n" ? "" : " ") + c];
   }));
   mensaje = texto;
-  $("#wa").href = waLink(texto);
+  waPrivado($("#wa"), texto);
+  medir("mensaje_preparado", { servicio: elegido });
   $("#copiar").textContent = T("Copiar mensaje", "Copy message");
   $("#salida").hidden = false;
   $("#salida").scrollIntoView({ block: "nearest" });
 });
+// Contacto real: la persona abre WhatsApp con su mensaje, o lo copia
+$("#wa").addEventListener("click", () => medir("generate_lead", { servicio: elegido, metodo: "whatsapp" }));
 $("#copiar").onclick = async () => {
+  medir("generate_lead", { servicio: elegido, metodo: "copiar" });
   try { await navigator.clipboard.writeText(mensaje); $("#copiar").textContent = T("Copiado", "Copied"); }
   catch { getSelection().selectAllChildren($("#mensaje")); $("#copiar").textContent = T("Texto seleccionado, cópialo", "Text selected, copy it"); }
 };

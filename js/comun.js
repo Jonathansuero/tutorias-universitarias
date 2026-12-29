@@ -9,25 +9,32 @@ const gaScript = document.createElement("script");
 gaScript.async = true;
 gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-CDF3H3D8Q1";
 document.head.appendChild(gaScript);
-// Clic en cualquier enlace de WhatsApp
+// Eventos: solo dicen qué se tocó y dónde. Nunca llevan el nombre, el mensaje ni nada que la persona escriba.
+const medir = (evento, datos = {}) => gtag("event", evento, { page_path: location.pathname, idioma: document.documentElement.lang, ...datos });
 document.addEventListener("click", e => {
-  const a = e.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]');
-  if (a) gtag("event", "whatsapp_click", { page_path: location.pathname, link_text: (a.textContent || "").trim().slice(0, 80) });
-});
-// Envío del formulario de solicitud (sin datos personales)
-document.addEventListener("submit", e => {
-  if (e.target.id === "form") gtag("event", "generate_lead", { page_path: location.pathname, form_id: e.target.id });
+  const a = e.target.closest("a[href]");
+  if (!a) return;
+  const lugar = a.closest("#flotantes") ? "boton flotante" : a.closest("#tutor") ? "chat" : a.closest("footer") ? "pie" : a.closest("#salida") ? "formulario" : "contenido";
+  if (/api\.whatsapp\.com|wa\.me/.test(a.href)) medir("whatsapp_click", { lugar });
+  else if (a.href.startsWith("mailto:")) medir("email_click", { lugar });
+  else if (a.href.includes("instagram.com")) medir("instagram_click", { lugar });
+  else if (a.matches(".idioma, .idioma-menu")) medir("cambio_idioma", { destino: a.hreflang });
 });
 
 // Si cambias el número, cámbialo también en los HTML.
 const WHATSAPP_NUMBER = "18492701295";
 // Dirección larga a propósito: wa.me puede dañar los emojis al redirigir
 const waLink = msg => `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(msg)}`;
+// Para mensajes con datos de la persona: la dirección visible va sin el texto, porque Analytics guarda los enlaces de salida
+const waPrivado = (a, msg) => {
+  a.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}`;
+  a.onclick = e => { e.preventDefault(); open(waLink(msg), "_blank", "noopener"); };
+};
 // Idioma: las páginas en inglés están en /en y las crea tools/ingles.py, que lee esta lista
 const EN = document.documentElement.lang === "en", T = (es, en) => EN ? en : es;
 const RUTAS_EN = {
   "": "en", "nosotros": "en/about", "servicios": "en/services", "metodologia": "en/how-it-works", "confianza": "en/our-commitments", "preguntas": "en/faq", "solicitud": "en/contact",
-  "servicio-tareas": "en/homework-tutor", "servicio-practicas": "en/lab-report-tutor", "servicio-examenes": "en/exam-prep-tutor", "servicio-tesis": "en/thesis-tutor", "servicio-monograficos": "en/research-paper-tutor", "servicio-ensayos": "en/essay-and-apa-tutor",
+  "servicio-tareas": "en/homework-tutor", "servicio-practicas": "en/lab-report-tutor", "servicio-examenes": "en/exam-prep-tutor", "servicio-tesis": "en/thesis-tutor", "servicio-monograficos": "en/research-paper-tutor", "servicio-ensayos": "en/essay-and-apa-tutor", "servicio-turnitin": "en/turnitin-check",
   "guias": "en/guides", "guia-normas-apa-7": "en/apa-7-guide", "guia-como-hacer-un-monografico": "en/how-to-write-a-research-paper", "guia-como-plantear-una-tesis": "en/how-to-plan-a-thesis",
   "materia-matematicas": "en/math-tutor", "materia-calculo": "en/calculus-tutor", "materia-estadistica": "en/statistics-tutor", "materia-fisica": "en/physics-tutor", "materia-quimica": "en/chemistry-tutor", "materia-biologia": "en/biology-tutor", "materia-informatica": "en/programming-tutor", "materia-contabilidad": "en/accounting-tutor", "materia-economia": "en/economics-tutor", "materia-administracion": "en/business-tutor", "materia-derecho": "en/law-tutor", "materia-psicologia": "en/psychology-tutor", "materia-educacion": "en/education-tutor", "materia-ingles": "en/english-tutor"
 };

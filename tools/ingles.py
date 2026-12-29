@@ -18,7 +18,7 @@ faltan = {}
 
 def tr(t, f):
     c = t.strip()
-    if not re.search('[A-Za-záéíóúñ]{2}', c) or c.startswith(('http', 'width=')): return t
+    if not re.search('[A-Za-záéíóúñ]{2}', c) or c.startswith(('http', 'width=')) or re.fullmatch('[0-9A-F]{32}', c): return t
     v = CASOS.get((f, c)) or D.get(c)
     if v is None: faltan[c] = f; return t
     return t.replace(c, v)
