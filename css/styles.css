@@ -115,7 +115,7 @@ a.tarjeta:hover{border-color:var(--borde)}
  .carrusel-puntos .activo{width:26px;background:var(--acento)}
 }
 
-/* --- Pasos, enlaces y listas --- */
+/* --- Pasos y listas --- */
 .num{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;color:#111;font:800 1.25rem/1 var(--titulos)}
 .ruta{display:grid;gap:36px}
 .ruta>li{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center}
@@ -129,11 +129,6 @@ a.tarjeta:hover{border-color:var(--borde)}
 dt{font:700 1.25rem/1.2 var(--titulos);padding-left:16px;border-left:4px solid var(--g)}
 dd{margin:4px 0 24px;padding-left:20px;color:var(--mut)}
 .no dt{border-color:var(--r)}
-.enlaces{display:grid;gap:10px}
-.enlaces a{display:flex;align-items:center;gap:14px;height:100%;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:700 1.125rem/1.2 var(--titulos);text-decoration:none}
-.enlaces a:hover{border-color:var(--borde)}
-.enlaces small{display:block;margin-top:3px;font:400 1rem/1.35 Inter,system-ui,sans-serif;color:var(--mut)}
-.enlaces .icon{width:40px;height:40px;border-radius:12px}.enlaces svg{width:22px;height:22px}
 .hechos{counter-reset:n;display:grid;gap:14px}
 .hechos li{counter-increment:n;display:flex;gap:14px}
 .hechos li::before{content:counter(n);flex:none;font:800 1.35rem/1.2 var(--titulos);color:var(--acento);width:1ch}
@@ -206,6 +201,7 @@ textarea{resize:vertical;min-height:130px}
 footer{--texto:#fff;--mut:#a9b2c0;--line:#2a2a2a;--y:#FFE270;--b:#8BA3FF;--g:#78F57F;--r:#FF8577;
  margin-top:var(--aire);padding-block:44px 104px;background:#000;color:var(--texto);border-top:1px solid var(--line)}
 .pie-listas{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.pie-listas>:last-child{grid-column:1/-1}
 .pie-marca{display:grid;gap:16px 24px;align-items:center;margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
 .tel{white-space:nowrap}
 .pie-servicios{margin-block:6px}
@@ -250,12 +246,13 @@ body[data-pagina="contacto"] #waFlotante{display:none}
 
 @media(min-width:660px){
  .row{width:auto}.row .btn{flex:none}
- .grid:not(.carrusel),.enlaces,.campos,.ruta div{grid-template-columns:1fr 1fr}
+ .grid:not(.carrusel),.campos,.ruta div{grid-template-columns:1fr 1fr}
  .ancho{grid-column:1/-1}
  .hero-card{gap:24px;padding:18px}.hero-card img{width:110px}
  .card{padding:26px}
  .brand{font-size:1.3rem}.brand img{width:46px}
- .pie-listas,.servicios{grid-template-columns:repeat(3,1fr)}
+ .servicios{grid-template-columns:repeat(3,1fr)}
+ .pie-listas{grid-template-columns:1fr 1fr 1.3fr}.pie-listas>:last-child{grid-column:auto}
  .pie-marca{grid-template-columns:auto 1fr}
 }
 @media(min-width:760px){
@@ -272,7 +269,6 @@ body[data-pagina="contacto"] #waFlotante{display:none}
  .tarjeta h2,.tarjeta h3{font-size:1.35rem}
  .tarjeta>strong{grid-column:1;margin:0}
  .icon{width:58px;height:58px;border-radius:17px}.icon svg{width:32px;height:32px}
- .enlaces{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
  .ruta{gap:0}
  .ruta>li{grid-template-columns:auto 1fr 2.2fr;gap:24px;padding-block:26px;border-bottom:1px solid var(--line)}
  .ruta>li:first-child{padding-top:0}.ruta>li:last-child{border:0;padding-bottom:0}

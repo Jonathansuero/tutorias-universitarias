@@ -23,6 +23,7 @@ const TEMAS = [
   ["ensayos", "ensayo|ensayos|articulo|redaccion|apa|ieee|vancouver|citas|referencias|bibliografia|normas", "🖋️ Comentamos tu argumento y tu redacción, y corregimos contigo las citas y el formato.", [["Ensayos y normas APA", "servicio-ensayos"], ["Guía de normas APA 7", "guia-normas-apa-7"]]],
   ["materias", "materia|materias|asignatura|que materias|carrera|carreras", "📖 Vemos ciencias, tecnología, humanidades, negocios y leyes. Escríbeme el nombre de tu materia y te digo.", []],
   ["guias", "guia|guias|gratis|gratuito|gratuita|aprender solo", "📗 Hay tres guías gratuitas: normas APA 7, cómo hacer un monográfico y cómo plantear una tesis.", [["Ver las guías", "guias"]]],
+  ["instagram", "instagram|redes|redes sociales|insta", "📸 Estamos en Instagram como @tutorias_universitarias.", [["Abrir Instagram", "https://www.instagram.com/tutorias_universitarias"]]],
   ["persona", "persona|humano|hablar con alguien|asesor humano|tutor real|eres un robot|robot|bot|inteligencia artificial|telefono|numero|whatsapp|contacto", "🙋 Yo soy un asistente automático. Para hablar con una persona, escríbenos por WhatsApp.", [HABLAR]],
 ];
 const ASIGNATURAS = ["Matemáticas", "Cálculo", "Estadística", "Física", "Química", "Biología", "Ciencias Naturales", "Programación", "Bases de Datos", "Ingeniería", "Lengua Española", "Historia", "Inglés", "Psicología", "Educación", "Derecho", "Administración", "Contabilidad", "Mercadeo", "Economía"];
@@ -62,8 +63,8 @@ function burbuja(quien, texto, enlaces = []) {
   b.append(crear("p", "", texto));
   for (const [t, d] of enlaces) {
     const a = crear("a", "", t), wa = d.startsWith("wa");
-    a.href = wa ? waLink(d.length > 3 ? "👋 ¡Hola! Tengo esta pregunta: " + d.slice(3) : "👋 ¡Hola! Quiero información sobre una tutoría.") : ruta(d);
-    if (wa) { a.target = "_blank"; a.rel = "noopener"; }
+    a.href = wa ? waLink(d.length > 3 ? "👋 ¡Hola! Tengo esta pregunta: " + d.slice(3) : "👋 ¡Hola! Quiero información sobre una tutoría.") : d.startsWith("https:") ? d : ruta(d);
+    if (wa || d.startsWith("https:")) { a.target = "_blank"; a.rel = "noopener"; }
     b.append(a);
   }
   chat.append(b);

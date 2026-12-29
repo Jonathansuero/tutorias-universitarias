@@ -28,7 +28,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 const aqui = p => location.pathname.endsWith(ruta(p)) ? ' aria-current="page"' : "";
 $("footer").innerHTML = `
 <div class="pie-listas">${PIE.map(([t, xs]) => `<div><h2>${t}</h2><ul>${xs.map(([p, n]) => `<li><a href="${ruta(p)}"${aqui(p)}>${n}</a></li>`).join("")}</ul></div>`).join("")}
-<div><h2>Contacto</h2><ul><li><a href="${waLink("¡Hola! Quiero información sobre una tutoría.")}">WhatsApp: <span class="tel">+1 849 270 1295</span></a></li><li><a href="${ruta("solicitud")}"${aqui("solicitud")}>Solicitar una tutoría</a></li></ul></div></div>
+<div><h2>Contacto</h2><ul><li><a href="${waLink("¡Hola! Quiero información sobre una tutoría.")}">WhatsApp: <span class="tel">+1 849 270 1295</span></a></li><li><a href="https://www.instagram.com/tutorias_universitarias" target="_blank" rel="noopener">Instagram: <span class="tel">@tutorias_universitarias</span></a></li><li><a href="${ruta("solicitud")}"${aqui("solicitud")}>Solicitar una tutoría</a></li></ul></div></div>
 <div class="pie-marca"><img src="/assets/logo.svg" width="68" height="68" alt=""><div><p class="nombre">Tutorías Universitarias<span class="r">.</span></p>
 <p class="pie-servicios">${SERVICIOS_PIE.map(([p, n, c]) => `<a class="${c}" href="${ruta(p)}"${aqui(p)}>${n}</a>`).join(" · ")} — todo tipo de trabajo universitario.</p>
 <p>© 2026 Tutorías Universitarias</p></div></div>`;
