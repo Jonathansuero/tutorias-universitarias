@@ -16,7 +16,7 @@ Web de [tutoriasuniversitarias.com](https://tutoriasuniversitarias.com). HTML, C
 
 Las opciones de cada servicio están en dos sitios: `servicio-*.html` y `solicitud.html`. El número en `?opcion=` es su orden, desde 0, así que cámbialas en los dos.
 
-Lo que elige la persona se guarda en `sessionStorage`: solo en su pestaña, hasta que la cierra.
+Nada queda guardado: al volver o recargar, los formularios y el chat empiezan vacíos. Solo el texto libre pasa de la página del servicio a Contacto por `sessionStorage`, y se borra al leerlo.
 
 Direcciones limpias: `/servicios` muestra `servicios.html`. Lo hace `nginx.conf`, así que para verla en tu computadora usa Docker:
 

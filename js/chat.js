@@ -55,7 +55,6 @@ document.body.insertAdjacentHTML("beforeend", `<section id="tutor" role="dialog"
 <form id="tutorForm"><input id="tutorTexto" aria-label="Tu pregunta" placeholder="Escribe tu pregunta" autocomplete="off" maxlength="300" enterkeyhint="send"><button class="icono" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
 </section>`);
 
-const charla = recordado("chat") || [];
 const chat = $("#tutorChat"), panel = $("#tutor");
 const crear = (tag, clase, texto) => { const e = document.createElement(tag); e.className = clase; e.textContent = texto; return e; };
 function burbuja(quien, texto, enlaces = []) {
@@ -78,8 +77,6 @@ function rapidas() {
 }
 function preguntar(texto) {
   const [respuesta, enlaces] = responder(texto);
-  charla.push(["yo", texto], ["tutor", respuesta, enlaces]);
-  recordar("chat", charla.slice(-40));
   const mia = burbuja("yo", texto);
   burbuja("tutor", respuesta, enlaces);
   rapidas();
@@ -87,14 +84,13 @@ function preguntar(texto) {
   if (document.activeElement === document.body) $("#tutorTexto").focus({ preventScroll: true });
 }
 burbuja("tutor", "¡Hola! 👋 Soy el Tutor, un asistente automático. Te informo sobre las tutorías; si quieres hablar con una persona, te paso a WhatsApp.");
-for (const m of charla) burbuja(...m);
 rapidas();
 
 function abrirChat(si) {
   panel.hidden = !si;
   $("#tutorBtn").setAttribute("aria-expanded", si);
   document.body.classList.toggle("chat-abierto", si);
-  if (si) { chat.scrollTop = charla.length ? chat.scrollHeight : 0; panel.focus({ preventScroll: true }); } else $("#tutorBtn").focus();
+  if (si) panel.focus({ preventScroll: true }); else $("#tutorBtn").focus();
 }
 $("#tutorBtn").onclick = () => abrirChat(panel.hidden);
 $("#tutorCerrar").onclick = () => abrirChat(false);

@@ -1,21 +1,27 @@
 // Contacto: opciones según el servicio, y mensaje de WhatsApp. No envía nada por su cuenta.
-const CAMPOS = ["nombre", "materia", "nivel", "fecha", "detalles"];
 const radios = [...document.querySelectorAll('[name="servicio"]')];
 const grupos = [...document.querySelectorAll(".marcas")];
 const grupoActivo = () => grupos.find(g => !g.hidden);
 let mensaje = "";
 const marcadas = g => [...g.querySelectorAll("input")].filter(c => c.checked);
 
+let elegido;
+
 function elegir(servicio) {
+  if (servicio !== elegido) for (const g of grupos) for (const c of g.querySelectorAll("input")) c.checked = false;
+  elegido = servicio;
+  $("#quitarServicio").hidden = !servicio;
   for (const r of radios) r.checked = r.value === servicio;
   for (const g of grupos) g.hidden = g.dataset.servicio !== servicio;
   const g = grupoActivo();
   for (const id of ["especifico", "espacio", "datos"]) $("#" + id).hidden = !g;
+  verQuitar();
   if (!g) return;
   $("#pregunta").textContent = g.dataset.pregunta;
   $("#fechaTexto").textContent = g.dataset.fecha;
   $("#detalles").placeholder = g.dataset.ayuda;
 }
+function verQuitar() { $("#quitarOpciones").hidden = !grupoActivo() || !marcadas(grupoActivo()).length; }
 
 // La fecha se escribe y se muestra siempre como día/mes/año; el calendario solo ayuda a llenarla
 const aLatina = iso => iso.split("-").reverse().join("/");
@@ -38,37 +44,38 @@ $("#fecha").addEventListener("input", e => {
 $("#calendario").addEventListener("input", e => { $("#fecha").value = aLatina(e.target.value); revisarFecha(); });
 $("#calendario").onclick = e => { try { e.target.showPicker(); } catch {} };
 
-function guardar() {
-  recordar("solicitud", {
-    servicio: radios.find(r => r.checked)?.value,
-    opciones: Object.fromEntries(grupos.map(g => [g.dataset.servicio, marcadas(g).map(c => c.value)])),
-    ...Object.fromEntries(CAMPOS.map(id => [id, $("#" + id).value])),
-  });
-}
-
-// Primero lo que ya había elegido; luego lo que trae el enlace
-const antes = recordado("solicitud") || {};
-for (const id of CAMPOS) if (antes[id]) $("#" + id).value = antes[id];
-for (const g of grupos) for (const c of g.querySelectorAll("input")) c.checked = !!antes.opciones?.[g.dataset.servicio]?.includes(c.value);
-elegir(antes.servicio);
-revisarFecha();
+// Empieza vacío; solo trae lo que la persona acaba de elegir en la página del servicio o de la materia
 const pedido = new URLSearchParams(location.search);
-if (radios.some(r => r.value === pedido.get("servicio"))) elegir(pedido.get("servicio"));
+elegir(radios.find(r => r.value === pedido.get("servicio"))?.value);
 for (const n of pedido.getAll("opcion")) { const c = grupoActivo()?.querySelectorAll("input")[n]; if (c) c.checked = true; }
-if (pedido.get("materia")) $("#materia").value = pedido.get("materia");
-guardar();
-// Se quita del enlace para que, al volver, mande lo último que eligió
+$("#materia").value = pedido.get("materia") || "";
+// El texto libre pasa una sola vez y se borra al leerlo
+try { $("#detalles").value = sessionStorage.getItem("tu-libre") || ""; sessionStorage.clear(); } catch {}
+verQuitar();
+// Sin esto, al recargar volvería a aparecer lo que trae el enlace
 if (location.search) try { history.replaceState(null, "", location.pathname); } catch {}
 
 $("#form").addEventListener("input", e => {
   if (e.target.name === "servicio") elegir(e.target.value);
+  verQuitar();
   $("#salida").hidden = true;
-  guardar();
 });
+// Tocar otra vez el servicio elegido lo quita
+for (const r of radios) r.addEventListener("click", () => {
+  if (r.dataset.antes) { elegir(); $("#salida").hidden = true; }
+  for (const x of radios) x.dataset.antes = x.checked ? "1" : "";
+});
+$("#quitarServicio").onclick = () => { radios.find(r => r.checked)?.click(); radios[0].focus(); };
+$("#quitarOpciones").onclick = () => {
+  for (const c of marcadas(grupoActivo())) c.checked = false;
+  $("#salida").hidden = true; verQuitar(); grupoActivo().querySelector("input").focus();
+};
 $("#borrar").onclick = () => {
-  $("#form").reset(); elegir(); revisarFecha(); $("#salida").hidden = true; guardar();
+  $("#form").reset(); elegir(); revisarFecha(); $("#salida").hidden = true;
+  for (const x of radios) x.dataset.antes = "";
   radios[0].focus();
 };
+for (const x of radios) x.dataset.antes = x.checked ? "1" : "";
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
   // [emoji, título, contenido]; en WhatsApp los asteriscos ponen el título en negrita
@@ -96,5 +103,3 @@ $("#copiar").onclick = async () => {
   try { await navigator.clipboard.writeText(mensaje); $("#copiar").textContent = "Copiado"; }
   catch { getSelection().selectAllChildren($("#mensaje")); $("#copiar").textContent = "Texto seleccionado, cópialo"; }
 };
-// Si el navegador muestra la página tal como quedó, se recarga para leer lo elegido en la página del servicio
-addEventListener("pageshow", e => { if (e.persisted) location.reload(); });

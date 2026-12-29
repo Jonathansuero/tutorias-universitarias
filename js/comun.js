@@ -13,13 +13,12 @@ const PIE = [
   ["Guías gratuitas", [["guia-normas-apa-7", "Normas APA 7"], ["guia-como-hacer-un-monografico", "Hacer un monográfico"], ["guia-como-plantear-una-tesis", "Plantear una tesis"], ["guias", "Ver todas"]]],
 ];
 
-// Lo que la persona eligió se guarda solo en esta pestaña y se borra al cerrarla
-const recordar = (clave, valor) => { try { sessionStorage.setItem("tu-" + clave, JSON.stringify(valor)); } catch {} };
-const recordado = clave => { try { return JSON.parse(sessionStorage.getItem("tu-" + clave)); } catch { return null; } };
+// Nada queda guardado: al volver a una página o recargarla, todo empieza vacío
+addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
 
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="navbar">
-<a class="brand" href="${ruta("")}"><img src="/assets/logo.svg" width="46" height="46" alt=""><span>Tutorías <strong>Universitarias</strong></span></a>
+<a class="brand" href="${ruta("")}"><img src="/assets/logo.png" width="46" height="46" alt=""><span>Tutorías <strong>Universitarias</strong></span></a>
 <nav id="navLinks" aria-label="Principal">${MENU.map(([id, p, t]) => `<a href="${ruta(p)}"${id === PAGINA ? ' class="activo" aria-current="page"' : ""}>${t}</a>`).join("")}
 <button id="temaBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17A8.500 8.500 0 0 0 12 3.500z" fill="currentColor"/></svg><span></span></button></nav>
 <a class="btn${PAGINA === "contacto" ? " lleno" : ""}" id="irContacto" href="${ruta("solicitud")}"${PAGINA === "contacto" ? ' aria-current="page"' : ""}>Contacto</a>
@@ -29,7 +28,7 @@ const aqui = p => location.pathname.endsWith(ruta(p)) ? ' aria-current="page"' :
 $("footer").innerHTML = `
 <div class="pie-listas">${PIE.map(([t, xs]) => `<div><h2>${t}</h2><ul>${xs.map(([p, n]) => `<li><a href="${ruta(p)}"${aqui(p)}>${n}</a></li>`).join("")}</ul></div>`).join("")}
 <div><h2>Contacto</h2><ul><li><a href="${waLink("¡Hola! Quiero información sobre una tutoría.")}">WhatsApp: <span class="tel">+1 849 270 1295</span></a></li><li><a href="https://www.instagram.com/tutorias_universitarias" target="_blank" rel="noopener">Instagram: <span class="tel">@tutorias_universitarias</span></a></li><li><a href="${ruta("solicitud")}"${aqui("solicitud")}>Solicitar una tutoría</a></li></ul></div></div>
-<div class="pie-marca"><img src="/assets/logo.svg" width="68" height="68" alt=""><div><p class="nombre">Tutorías Universitarias<span class="r">.</span></p>
+<div class="pie-marca"><img src="/assets/logo.png" width="68" height="68" alt=""><div><p class="nombre">Tutorías Universitarias<span class="r">.</span></p>
 <p class="pie-servicios">${SERVICIOS_PIE.map(([p, n, c]) => `<a class="${c}" href="${ruta(p)}"${aqui(p)}>${n}</a>`).join(" · ")} — todo tipo de trabajo universitario.</p>
 <p>© 2026 Tutorías Universitarias</p></div></div>`;
 document.body.insertAdjacentHTML("beforeend", `<div id="flotantes"><a id="waFlotante" href="${waLink("¡Hola! Quiero información sobre una tutoría.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
@@ -42,11 +41,8 @@ for (const a of document.querySelectorAll("[data-volver]")) a.onclick = e => {
   if (interna && history.length > 1) { e.preventDefault(); history.back(); }
 };
 
-// Desde un servicio o materia, Contacto ya lo lleva elegido, salvo que la persona eligiera otro antes
-$("#irContacto").onclick = () => {
-  const p = document.body.dataset.pedido, antes = recordado("solicitud") || {};
-  $("#irContacto").href = ruta("solicitud" + (p && !antes[p.split("=")[0]] ? "?" + p : ""));
-};
+// Desde un servicio o materia, Contacto ya lo lleva elegido
+if (document.body.dataset.pedido) $("#irContacto").href = ruta("solicitud?" + document.body.dataset.pedido);
 
 // Menú en celular y tableta: se cierra con Escape o al tocar fuera
 const abrirMenu = si => { $("#navLinks").classList.toggle("active", si); $("#menuToggle").setAttribute("aria-expanded", si); };
