@@ -41,7 +41,7 @@ let guardado = null;
 try { guardado = localStorage.getItem("tu-tema"); } catch {}
 function aplicarTema(t) {
   document.documentElement.dataset.tema = t;
-  $("#temaBtn span").textContent = t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro";
+  const tb=$("#temaBtn span"); if(tb) tb.textContent = t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro";
 }
 aplicarTema(guardado || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro"));
 $("#temaBtn").onclick = () => {

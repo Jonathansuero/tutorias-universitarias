@@ -29,7 +29,7 @@ echo "nginx-proxy: $PROXY  ·  red: $RED"
 VIEJOS=""
 for n in $(docker ps --format '{{.Names}}'); do
   [ "$n" != "$NOMBRE" ] || continue
-  HOSTS="$(docker inspect "$n" -f '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^VIRTUAL_HOST=//p' | tr -d ' ')"
+  HOSTS="$(docker inspect "$n" -f '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^VIRTUAL_HOST=//p' | tr -d ' ' | tr 'A-Z' 'a-z' | sed 's/\.,/,/g;s/\.$//')"
   OTROS=""; ES=no
   for h in ${HOSTS//,/ }; do
     case "$h" in "$DOMINIO"|"www.$DOMINIO") ES=si ;; *) OTROS="$OTROS $h" ;; esac
@@ -41,6 +41,9 @@ done
 VIEJOS="${VIEJOS# }"
 if [ -n "$VIEJOS" ]; then
   echo "Web actual de $DOMINIO: $VIEJOS"
+  # Si la nueva ya existe, un duplicado atendiendo el dominio causa bucle www/sin www:
+  # se apaga solo (sin borrarlo). La primera vez sí exige --reemplazar.
+  if docker ps -a --format '{{.Names}}' | grep -qx "$NOMBRE"; then REEMPLAZAR=si; fi
   [ "$REEMPLAZAR" = si ] || { echo "Para cambiarla por la nueva, repite el comando con --reemplazar"; exit 1; }
 elif ! docker ps --format '{{.Names}}' | grep -qx "$NOMBRE"; then
   CFG="$(docker exec "$PROXY" nginx -T 2>/dev/null || true)"
@@ -59,7 +62,8 @@ docker rm -f "$NOMBRE-prueba" >/dev/null 2>&1 || true
 docker run -d --name "$NOMBRE-prueba" tutorias-universitarias:latest >/dev/null
 BIEN=no
 for _ in $(seq 1 15); do
-  if docker exec "$NOMBRE-prueba" wget -qO- http://127.0.0.1:8000/ 2>/dev/null | grep -q 'Tutorías Universitarias'; then BIEN=si; break; fi
+  if docker exec "$NOMBRE-prueba" wget -qO- --header="Host: $DOMINIO" http://127.0.0.1:8000/ 2>/dev/null | grep -q 'Tutorías Universitarias' \
+     && docker exec "$NOMBRE-prueba" wget -qO- --header="Host: www.$DOMINIO" http://127.0.0.1:8000/ 2>/dev/null | grep -q 'Tutorías Universitarias'; then BIEN=si; break; fi
   sleep 1
 done
 docker rm -f "$NOMBRE-prueba" >/dev/null 2>&1 || true

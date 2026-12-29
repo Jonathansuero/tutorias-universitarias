@@ -1,7 +1,7 @@
 # Tutorías Universitarias en un contenedor (para el servidor con Docker + nginx-proxy)
 FROM nginx:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY *.html robots.txt sitemap.xml /usr/share/nginx/html/
+COPY *.html robots.txt sitemap.xml llms.txt 7f43503b03295537e38902a25c30d4d8.txt /usr/share/nginx/html/
 COPY css /usr/share/nginx/html/css
 COPY js /usr/share/nginx/html/js
 COPY assets /usr/share/nginx/html/assets
