@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de solicitudes | Tutorías Universitarias</title>
+<meta name="description" content="Panel local para gestionar solicitudes y estados.">
+<meta property="og:title" content="Panel de solicitudes | Tutorías Universitarias"><meta property="og:description" content="Panel local para gestionar solicitudes y estados.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://tutoriasuniversitarias.com/assets/logo.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tutoriasuniversitarias.com/panel">
+<link rel="icon" href="/assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css?v=20261229v6"></head>
+<body data-pagina="panel">
+<main>
+
+<section><p class="eyebrow r">PANEL LOCAL</p><h2>Solicitudes recibidas<span class="b">.</span></h2>
+<p class="sub">Solicitudes guardadas en este dispositivo. Cambia estados, elimina o exporta. Para recibirlas de clientes, el formulario también las envía por WhatsApp y al servidor si corre <code>app.py</code>.</p>
+<div class="stats" id="panelStats"></div>
+<div class="row"><button class="btn outline-y" id="expJson" type="button">Exportar JSON</button>
+<button class="btn outline-b" id="expCsv" type="button">Exportar CSV</button></div>
+<div style="overflow-x:auto"><table class="tabla"><thead><tr><th>Código</th><th>Cliente</th><th>Trabajo</th><th>Fecha</th><th>Archivos</th><th>Estado</th><th></th></tr></thead>
+<tbody id="panelBody"></tbody></table></div><p id="panelMsg" class="sub"></p></section></main>
+<footer></footer>
+<script src="/js/datos.js"></script><script src="/js/comun.js?v=20261229v6"></script><script src="/js/panel.js"></script></body></html>

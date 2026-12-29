@@ -1,23 +1,32 @@
 # Tutorías Universitarias
 
-Web de [tutoriasuniversitarias.com](https://tutoriasuniversitarias.com). HTML, CSS y JavaScript, sin dependencias.
+Página interactiva (HTML, CSS, JS y Python): expertos en tareas, prácticas,
+exámenes, tesis, monográficos y todo tipo de trabajo universitario.
 
-| Archivo | Qué es |
-|---|---|
-| `index.html`, `servicios.html`, `materias.html`, `metodologia.html`, `guias.html`, `preguntas.html`, `solicitud.html` | Las páginas del menú |
-| `servicio-*.html`, `materia-*.html`, `guia-*.html` | Una página por servicio, materia y guía |
-| `js/comun.js` | Menú, pie, tema claro u oscuro y número de WhatsApp |
-| `js/materias.js` | Lista de materias |
-| `js/solicitud.js` | Formulario: prepara el mensaje de WhatsApp |
-| `css/styles.css` | Colores y diseño |
-| `nginx.conf`, `Dockerfile`, `tools/` | Servidor |
-
-## Instalar en el VPS (como root)
-
-```
-curl -fsSL https://raw.githubusercontent.com/Jonathansuero/tutorias-universitarias/main/tools/instalar_docker.sh | bash -s -- --reemplazar
+## Correr local
+```bash
+python app.py   # http://localhost:8000
 ```
 
-Después: `tutorias actualizar`, `tutorias revertir`, `tutorias logs`.
+## Configurar antes de publicar (js/comun.js)
+- `WHATSAPP_NUMBER`: número real (código de país + número, sin + ni espacios).
+- `PAYMENT_LINK`: enlace de pago en línea (opcional; vacío = se coordina por WhatsApp).
+- Precios base del cotizador: `base` en `js/datos.js`.
 
-Subdominios (tareas, practicas, examenes, tesis, monograficos): ver `deploy/SUBDOMINIOS.md`.
+## Páginas
+Inicio, Servicios, Materias, Cotizador, Ejemplos, Solicitud (3 pasos + archivos),
+Seguimiento, Confianza, Guías (APA 7, monográfico, tesis), Panel local de
+solicitudes, páginas SEO por servicio (`/servicio-*`) y materia fuerte
+(`/materia-*`), `sitemap.xml` y `robots.txt`.
+
+## Publicar en el VPS
+```bash
+tutorias actualizar
+```
+
+
+## Responsive, carruseles y subdominios
+Diseño responsive con carruseles táctiles (botones y puntos), contraste automático claro/oscuro según el sistema y estructura preparada para subdominios. Ver `deploy/SUBDOMINIOS.md`.
+
+## URLs limpias
+Todas las rutas sin `.html`: `/servicios`, `/materias`, `/cotizador`, `/ejemplos`, `/seguimiento`, `/confianza`, `/guias`, `/preguntas`. Nginx y `app.py` redirigen `.html` a la ruta limpia.
