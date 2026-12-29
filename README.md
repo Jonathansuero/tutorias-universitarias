@@ -33,3 +33,7 @@ curl -fsSL https://raw.githubusercontent.com/Jonathansuero/tutorias-universitari
 Después: `tutorias actualizar`, `tutorias revertir`, `tutorias logs`.
 
 Subdominios (tareas, practicas, examenes, tesis, monograficos): ver `deploy/SUBDOMINIOS.md`.
+
+## Versión en inglés
+
+`en.html` y la carpeta `en/` se crean solas a partir de las páginas en español. No las edites a mano: cambia la página en español, añade la traducción en `tools/ingles.json` y ejecuta `python3 tools/ingles.py`. Las respuestas del chat en inglés están en `js/chat-en.js`.

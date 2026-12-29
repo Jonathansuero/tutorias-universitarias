@@ -4,14 +4,24 @@
 const WHATSAPP_NUMBER = "18492701295";
 // Dirección larga a propósito: wa.me puede dañar los emojis al redirigir
 const waLink = msg => `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(msg)}`;
-const ruta = p => "/" + p; // direcciones limpias, sin .html
+// Idioma: las páginas en inglés están en /en y las crea tools/ingles.py, que lee esta lista
+const EN = document.documentElement.lang === "en", T = (es, en) => EN ? en : es;
+const RUTAS_EN = {
+  "": "en", "nosotros": "en/about", "servicios": "en/services", "metodologia": "en/how-it-works", "confianza": "en/our-commitments", "preguntas": "en/faq", "solicitud": "en/contact",
+  "servicio-tareas": "en/homework-tutor", "servicio-practicas": "en/lab-report-tutor", "servicio-examenes": "en/exam-prep-tutor", "servicio-tesis": "en/thesis-tutor", "servicio-monograficos": "en/research-paper-tutor", "servicio-ensayos": "en/essay-and-apa-tutor",
+  "guias": "en/guides", "guia-normas-apa-7": "en/apa-7-guide", "guia-como-hacer-un-monografico": "en/how-to-write-a-research-paper", "guia-como-plantear-una-tesis": "en/how-to-plan-a-thesis",
+  "materia-matematicas": "en/math-tutor", "materia-calculo": "en/calculus-tutor", "materia-estadistica": "en/statistics-tutor", "materia-fisica": "en/physics-tutor", "materia-quimica": "en/chemistry-tutor", "materia-biologia": "en/biology-tutor", "materia-informatica": "en/programming-tutor", "materia-contabilidad": "en/accounting-tutor", "materia-economia": "en/economics-tutor", "materia-administracion": "en/business-tutor", "materia-derecho": "en/law-tutor", "materia-psicologia": "en/psychology-tutor", "materia-educacion": "en/education-tutor", "materia-ingles": "en/english-tutor"
+};
+// Direcciones limpias, sin .html: ruta("solicitud?servicio=tesis")
+const enlace = p => "/" + p;
+const ruta = p => { const [, base, resto] = p.match(/^([^?#]*)(.*)$/); return enlace(EN ? RUTAS_EN[base] : base) + resto; };
 const $ = s => document.querySelector(s);
 const PAGINA = document.body.dataset.pagina;
 
 // Nada queda guardado: al volver a una página o recargarla, todo empieza vacío
 addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
 
-document.body.insertAdjacentHTML("beforeend", `<div id="flotantes"><a id="waFlotante" href="${waLink("¡Hola! Quiero información sobre una tutoría.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+document.body.insertAdjacentHTML("beforeend", `<div id="flotantes"><a id="waFlotante" href="${waLink(T("¡Hola! Quiero información sobre una tutoría.", "Hi! I would like information about tutoring."))}" target="_blank" rel="noopener" aria-label="${T("Escribir por WhatsApp", "Message us on WhatsApp")}">
 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19z"/></svg><span>WhatsApp</span></a></div>`);
 
 // Volver: regresa a la página anterior tal como estaba; si no hay anterior, usa el enlace
@@ -41,7 +51,7 @@ let guardado = null;
 try { guardado = localStorage.getItem("tu-tema"); } catch {}
 function aplicarTema(t) {
   document.documentElement.dataset.tema = t;
-  const tb=$("#temaBtn span"); if(tb) tb.textContent = t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro";
+  const tb=$("#temaBtn span"); if(tb) tb.textContent = t === "claro" ? T("Cambiar a tema oscuro", "Switch to dark theme") : T("Cambiar a tema claro", "Switch to light theme");
 }
 aplicarTema(guardado || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro"));
 $("#temaBtn").onclick = () => {
@@ -55,8 +65,8 @@ for (const el of document.querySelectorAll(".carrusel")) {
   const nav = document.createElement("div");
   nav.className = "carrusel-nav";
   nav.innerHTML = `<div class="carrusel-puntos" aria-hidden="true">${"<i></i>".repeat(el.children.length)}</div>
-<button class="icono" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button class="icono" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+<button class="icono" type="button" aria-label="${T("Anterior", "Previous")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="icono" type="button" aria-label="${T("Siguiente", "Next")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
   el.after(nav);
   const [antes, sigue] = nav.querySelectorAll("button"), puntos = nav.querySelectorAll("i");
   const paso = () => el.children[1].offsetLeft - el.children[0].offsetLeft;

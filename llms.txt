@@ -27,6 +27,12 @@
 - [Psicología](https://tutoriasuniversitarias.com/materia-psicologia)
 - [Educación](https://tutoriasuniversitarias.com/materia-educacion)
 - [Informática](https://tutoriasuniversitarias.com/materia-informatica)
+- [Cálculo](https://tutoriasuniversitarias.com/materia-calculo)
+- [Física](https://tutoriasuniversitarias.com/materia-fisica)
+- [Química](https://tutoriasuniversitarias.com/materia-quimica)
+- [Biología](https://tutoriasuniversitarias.com/materia-biologia)
+- [Economía](https://tutoriasuniversitarias.com/materia-economia)
+- [Inglés](https://tutoriasuniversitarias.com/materia-ingles)
 
 ## Guías gratuitas
 - [Normas APA 7](https://tutoriasuniversitarias.com/guia-normas-apa-7)
@@ -38,3 +44,12 @@
 - ¿Cómo se pide ayuda? En https://tutoriasuniversitarias.com/solicitud se envían materia, tipo de trabajo, instrucciones y fecha límite; luego se confirma disponibilidad, alcance y precio cerrado.
 - ¿Atienden fuera de República Dominicana? Sí. Es una empresa dominicana y el acompañamiento es en línea, para estudiantes de cualquier país.
 - ¿Prometen una nota? No. Se trabaja según la rúbrica y se explican los entregables, pero ninguna calificación o aprobación está garantizada.
+
+## English
+> Tutorías Universitarias is a Dominican online tutoring company for university students worldwide: homework, lab work, exam preparation, theses, research papers and essays. The student does the work; tutors explain, review and prepare. No finished work, no help during exams, no promised grades.
+- [Home](https://tutoriasuniversitarias.com/en)
+- [Services and subjects](https://tutoriasuniversitarias.com/en/services)
+- [Exam prep tutor](https://tutoriasuniversitarias.com/en/exam-prep-tutor)
+- [Thesis tutor](https://tutoriasuniversitarias.com/en/thesis-tutor)
+- [FAQ](https://tutoriasuniversitarias.com/en/faq)
+- [Contact](https://tutoriasuniversitarias.com/en/contact)

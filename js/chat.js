@@ -1,7 +1,9 @@
 // Chat del Tutor. Responde con textos escritos aquí; no se conecta a ningún servicio ni envía lo que la persona escribe.
+// En inglés usa las respuestas de js/chat-en.js, que se carga antes.
 // Cada tema: palabras que lo activan (sin acentos, en minúscula), respuesta y enlaces [texto, página].
 const HABLAR = ["Escribir por WhatsApp", "wa"], PEDIR = ["Ir a Contacto", "solicitud"];
-const TEMAS = [
+const CHAT = window.CHAT_EN || {}; // vacío en español
+const TEMAS = CHAT.temas || [
   ["saludo", "hola|buenas|buenos dias|saludos|que tal", "¡Hola! 👋 Pregúntame por los servicios, el precio, cómo trabajamos o qué debes enviar.", []],
   ["gracias", "gracias|perfecto|excelente|adios|hasta luego", "¡Con gusto! 🙌 Cuando quieras empezar, pide tu tutoría en Contacto.", [PEDIR]],
   ["servicios", "servicio|servicios|que hacen|que ofrecen|en que ayudan|me ayudan|ayuda|necesito ayuda", "📚 Damos tutorías para tareas, prácticas, exámenes, tesis, monográficos y ensayos. ¿Cuál es tu caso?", [["Ver los servicios", "servicios"]]],
@@ -22,14 +24,14 @@ const TEMAS = [
   ["tesis", "tesis|trabajo de grado|anteproyecto|marco teorico|jurado|defensa|asesor", "🎓 Tú investigas y escribes. Nosotros te orientamos en cada capítulo y ensayamos la defensa.", [["Tesis y trabajos de grado", "servicio-tesis"], ["Guía para plantear una tesis", "guia-como-plantear-una-tesis"]]],
   ["monograficos", "monografico|monograficos|monografia|proyecto final|proyecto|plan de negocio|estudio de caso", "📘 Te ayudamos a delimitar el tema, armar el índice y organizar tus avances.", [["Monográficos y proyectos", "servicio-monograficos"], ["Guía para hacer un monográfico", "guia-como-hacer-un-monografico"]]],
   ["ensayos", "ensayo|ensayos|articulo|redaccion|apa|ieee|vancouver|citas|referencias|bibliografia|normas", "🖋️ Comentamos tu argumento y tu redacción, y corregimos contigo las citas y el formato.", [["Ensayos y normas APA", "servicio-ensayos"], ["Guía de normas APA 7", "guia-normas-apa-7"]]],
-  ["materias", "materia|materias|asignatura|que materias|carrera|carreras", "📖 Vemos ciencias, tecnología, humanidades, negocios y leyes. Escríbeme el nombre de tu materia y te digo.", []],
+  ["materias", "materia|materias|asignatura|que materias|carrera|carreras", "📖 Vemos ciencias, tecnología, humanidades, negocios y leyes. Escríbeme el nombre de tu materia y te digo.", [["Ver las materias", "servicios#materias"]]],
   ["guias", "guia|guias|gratis|gratuito|gratuita|aprender solo", "📗 Hay tres guías gratuitas: normas APA 7, cómo hacer un monográfico y cómo plantear una tesis.", [["Ver las guías", "guias"]]],
   ["correo", "correo|email|mail|gmail|correo electronico", "✉️ Nuestro correo es soporte.tutoriasuniversitarias@gmail.com.", [["Escribir un correo", "mailto:soporte.tutoriasuniversitarias@gmail.com"]]],
   ["instagram", "instagram|redes|redes sociales|insta", "📸 Estamos en Instagram como @tutorias_universitarias.", [["Abrir Instagram", "https://www.instagram.com/tutorias_universitarias"]]],
   ["persona", "persona|humano|hablar con alguien|asesor humano|tutor real|eres un robot|robot|bot|inteligencia artificial|telefono|numero|whatsapp|contacto", "🙋 Yo soy un asistente automático. Para hablar con una persona, escríbenos por WhatsApp.", [HABLAR]],
 ];
-const ASIGNATURAS = ["Matemáticas", "Cálculo", "Estadística", "Física", "Química", "Biología", "Ciencias Naturales", "Programación", "Bases de Datos", "Ingeniería", "Lengua Española", "Historia", "Inglés", "Psicología", "Educación", "Derecho", "Administración", "Contabilidad", "Mercadeo", "Economía"];
-const RAPIDAS = ["¿Qué servicios hay?", "¿Cuánto cuesta?", "¿Cómo trabajan?", "¿Qué debo enviar?", "Hablar con una persona"];
+const ASIGNATURAS = CHAT.asignaturas || ["Matemáticas", "Cálculo", "Estadística", "Física", "Química", "Biología", "Ciencias Naturales", "Programación", "Bases de Datos", "Ingeniería", "Lengua Española", "Historia", "Inglés", "Psicología", "Educación", "Derecho", "Administración", "Contabilidad", "Mercadeo", "Economía"];
+const RAPIDAS = CHAT.rapidas || ["¿Qué servicios hay?", "¿Cuánto cuesta?", "¿Cómo trabajan?", "¿Qué debo enviar?", "Hablar con una persona"];
 const plano = t => " " + t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
 
 function responder(pregunta) {
@@ -43,18 +45,18 @@ function responder(pregunta) {
   }
   const materia = ASIGNATURAS.find(m => p.includes(plano(m)));
   if (materia && (!mejor || ["saludo", "servicios", "materias", "tareas", "practicas", "examenes"].includes(mejor[0])))
-    return [`📖 Sí, damos tutorías de ${materia}. Dinos qué tema estás viendo y para cuándo lo necesitas.`, [["Pedir tutoría de " + materia, "solicitud?materia=" + encodeURIComponent(materia)]]];
+    return [T(`📖 Sí, damos tutorías de ${materia}. Dinos qué tema estás viendo y para cuándo lo necesitas.`, `📖 Yes, we tutor ${materia}. Tell us which topic you are on and when you need it.`), [[T("Pedir tutoría de ", "Request tutoring: ") + materia, "solicitud?materia=" + encodeURIComponent(materia)]]];
   if (mejor) return [mejor[2], mejor[3]];
-  return ["🤔 Esa respuesta no la tengo. Una persona puede contestarte por WhatsApp; el botón ya lleva tu pregunta escrita.", [["Enviar mi pregunta", "wa:" + pregunta]]];
+  return [T("🤔 Esa respuesta no la tengo. Una persona puede contestarte por WhatsApp; el botón ya lleva tu pregunta escrita.", "🤔 I don't have that answer. A person can reply on WhatsApp; the button already includes your question."), [[T("Enviar mi pregunta", "Send my question"), "wa:" + pregunta]]];
 }
 
-$("#flotantes").insertAdjacentHTML("afterbegin", `<button id="tutorBtn" type="button" aria-expanded="false" aria-controls="tutor" aria-label="Abrir el chat del Tutor">
+$("#flotantes").insertAdjacentHTML("afterbegin", `<button id="tutorBtn" type="button" aria-expanded="false" aria-controls="tutor" aria-label="${T("Abrir el chat del Tutor", "Open the Tutor chat")}">
 <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500M22 9v6"/></svg><span>Tutor</span><i aria-hidden="true"></i></button>`);
 document.body.insertAdjacentHTML("beforeend", `<section id="tutor" role="dialog" aria-labelledby="tutorNombre" tabindex="-1" hidden>
-<header><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500"/></svg></span><div><strong id="tutorNombre">Tutor</strong><p><i aria-hidden="true"></i>En línea · Automático</p></div>
-<button class="icono" type="button" id="tutorCerrar" aria-label="Cerrar el chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-<div id="tutorChat" role="log" aria-live="polite" tabindex="0" aria-label="Conversación"></div>
-<form id="tutorForm"><input id="tutorTexto" aria-label="Tu pregunta" placeholder="Escribe tu pregunta" autocomplete="off" maxlength="300" enterkeyhint="send"><button class="icono" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+<header><span class="icon b-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500"/></svg></span><div><strong id="tutorNombre">Tutor</strong><p><i aria-hidden="true"></i>${T("En línea · Automático", "Online · Automatic")}</p></div>
+<button class="icono" type="button" id="tutorCerrar" aria-label="${T("Cerrar el chat", "Close the chat")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div id="tutorChat" role="log" aria-live="polite" tabindex="0" aria-label="${T("Conversación", "Conversation")}"></div>
+<form id="tutorForm"><input id="tutorTexto" aria-label="${T("Tu pregunta", "Your question")}" placeholder="${T("Escribe tu pregunta", "Type your question")}" autocomplete="off" maxlength="300" enterkeyhint="send"><button class="icono" type="submit" aria-label="${T("Enviar", "Send")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
 </section>`);
 
 const chat = $("#tutorChat"), panel = $("#tutor");
@@ -64,7 +66,7 @@ function burbuja(quien, texto, enlaces = []) {
   b.append(crear("p", "", texto));
   for (const [t, d] of enlaces) {
     const a = crear("a", "", t), wa = d.startsWith("wa");
-    a.href = wa ? waLink(d.length > 3 ? "👋 ¡Hola! Tengo esta pregunta: " + d.slice(3) : "👋 ¡Hola! Quiero información sobre una tutoría.") : /^(https|mailto):/.test(d) ? d : ruta(d);
+    a.href = wa ? waLink(d.length > 3 ? T("👋 ¡Hola! Tengo esta pregunta: ", "👋 Hi! I have this question: ") + d.slice(3) : T("👋 ¡Hola! Quiero información sobre una tutoría.", "👋 Hi! I would like information about tutoring.")) : /^(https|mailto):/.test(d) ? d : ruta(d);
     if (wa || d.startsWith("https:")) { a.target = "_blank"; a.rel = "noopener"; }
     b.append(a);
   }
@@ -85,7 +87,7 @@ function preguntar(texto) {
   chat.scrollTop = mia.offsetTop - 12;
   if (document.activeElement === document.body) $("#tutorTexto").focus({ preventScroll: true });
 }
-burbuja("tutor", "¡Hola! 👋 Soy el Tutor, un asistente automático. Te informo sobre las tutorías; si quieres hablar con una persona, te paso a WhatsApp.");
+burbuja("tutor", T("¡Hola! 👋 Soy el Tutor, un asistente automático. Te informo sobre las tutorías; si quieres hablar con una persona, te paso a WhatsApp.", "Hi! 👋 I am the Tutor, an automatic assistant. I can tell you about our tutoring; if you want to talk to a person, I will take you to WhatsApp."));
 rapidas();
 
 function abrirChat(si) {

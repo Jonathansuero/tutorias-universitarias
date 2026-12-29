@@ -4,7 +4,7 @@ const casillas = [...formulario.querySelectorAll("[type=checkbox]")];
 const elegidas = () => casillas.filter(c => c.checked);
 const contar = () => {
   const n = elegidas().length;
-  $("#cuenta").textContent = n ? `${n} ${n === 1 ? "opción marcada" : "opciones marcadas"}` : "También puedes continuar sin marcar nada.";
+  $("#cuenta").textContent = n ? `${n} ${n === 1 ? T("opción marcada", "option selected") : T("opciones marcadas", "options selected")}` : T("También puedes continuar sin marcar nada.", "You can also continue without selecting anything.");
   $("#quitarOpciones").hidden = !n;
 };
 contar();

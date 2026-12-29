@@ -74,6 +74,9 @@ section>h2{margin-bottom:24px}h2+.intro{margin-bottom:24px}
 .navbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;min-height:68px;background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{display:flex;flex:none;align-items:center;gap:10px;margin-right:auto;font:800 1.125rem/1.1 var(--titulos);text-decoration:none}
 .brand img{width:42px;flex:none}
+.idioma{display:none;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--borde);border-radius:12px;color:var(--texto);font:800 .95rem/1 var(--titulos);text-decoration:none}
+.idioma:hover{border-color:var(--acento)}
+@media(min-width:360px){.idioma{display:grid}#navLinks .idioma-menu{display:none}}
 .brand strong{color:var(--marca,var(--y))}
 .navbar .btn{flex:none;min-height:44px;padding:8px 18px;font-size:1rem;border-color:var(--acento)}
 .icono{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid var(--borde);border-radius:12px;background:none;color:var(--texto);cursor:pointer}
@@ -140,6 +143,9 @@ a.tarjeta:hover{border-color:var(--borde)}
 .ruta div{display:grid;gap:12px}
 .casos{margin-top:28px;text-align:left}.casos li{background:var(--card)}.casos h3{font-size:1.35rem}.casos div{align-content:space-between;height:100%}
 .casos a,.trust a{color:var(--texto);font-weight:600}.casos a{padding-block:8px}
+.tutores{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.tutores a{display:block;padding:11px 18px;border:1px solid var(--borde);border-radius:999px;background:var(--card);color:var(--texto);font-weight:600;text-decoration:none}
+.tutores a:hover{border-color:var(--acento)}
 .mundo{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:22px;border:2px solid var(--acento);border-radius:20px;background:var(--bg)}.mundo>div{flex:1 1 230px}
 .nosotros{display:grid;gap:28px}.nosotros h2{font-size:1.6rem;margin-bottom:12px}
 .ruta b,.ruta p{display:block}.ruta b{color:var(--texto)}
@@ -256,7 +262,6 @@ footer li a:hover{color:var(--texto);text-decoration:underline}
 #flotantes span{display:none}
 #tutorBtn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tutorBtn i{position:absolute;top:1px;right:3px;width:14px;height:14px;border:2px solid #111;border-radius:50%;background:#78F57F}
-body[data-pagina="contacto"] #waFlotante{display:none}
 
 /* --- Chat del Tutor --- */
 #tutor{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px);z-index:30;display:grid;grid-template-rows:auto 1fr auto;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100dvh - 160px));padding:0;border:1px solid var(--borde);border-radius:22px;background:var(--bg);box-shadow:0 12px 40px rgba(0,0,0,.45);overflow:hidden}
@@ -312,7 +317,7 @@ body[data-pagina="contacto"] #waFlotante{display:none}
  .lateral aside:not(form+aside),.indice{position:sticky;top:96px}
  .indice{order:0}
 }
-@media(min-width:1100px){
+@media(min-width:1200px){
  .navbar{min-height:76px;gap:14px}
  #menuToggle{display:none}
  #navLinks{display:flex;position:static;gap:22px;max-height:none;overflow:visible;padding:0;margin-right:10px;border:0}
@@ -324,4 +329,5 @@ body[data-pagina="contacto"] #waFlotante{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.navbar,#avance,#flotantes,#tutor,.cierre,footer{display:none}}
-@media(min-width:1100px) and (max-width:1219px){#navLinks{gap:13px;margin-right:4px}#navLinks a{font-size:.95rem}.brand{font-size:1.1rem}}
+@media(min-width:1200px) and (max-width:1299px){#navLinks{gap:13px;margin-right:4px}#navLinks a{font-size:.95rem}.brand{font-size:1.1rem}}
+@media(max-width:429px){.navbar{gap:6px}.navbar .btn{padding-inline:12px}.navbar .idioma{width:40px}.brand{font-size:.95rem;gap:8px}.brand img{width:36px}}

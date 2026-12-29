@@ -28,7 +28,7 @@ const aLatina = iso => iso.split("-").reverse().join("/");
 function revisarFecha() {
   const v = $("#fecha").value, [d, m, a] = v.split("/").map(Number), f = new Date(a, m - 1, d);
   const existe = /^\d{2}\/\d{2}\/\d{4}$/.test(v) && f.getMonth() === m - 1 && f.getDate() === d;
-  $("#fecha").setCustomValidity(!v || existe ? (v && f < new Date().setHours(0, 0, 0, 0) ? "Esa fecha ya pasó." : "") : "Escribe la fecha como día/mes/año, por ejemplo 31/12/2026.");
+  $("#fecha").setCustomValidity(!v || existe ? (v && f < new Date().setHours(0, 0, 0, 0) ? T("Esa fecha ya pasó.", "That date has already passed.") : "") : T("Escribe la fecha como día/mes/año, por ejemplo 31/12/2026.", "Write the date as day/month/year, for example 31/12/2026."));
   $("#calendario").value = existe ? v.split("/").reverse().join("-") : "";
 }
 $("#fecha").addEventListener("input", e => {
@@ -80,14 +80,15 @@ $("#form").addEventListener("submit", e => {
   e.preventDefault();
   // [emoji, título, contenido]; en WhatsApp los asteriscos ponen el título en negrita
   const filas = [
-    ["📚", "Servicio", radios.find(r => r.checked).closest("label").textContent.trim()],
-    ["✅", "Necesito", marcadas(grupoActivo()).map(c => "\n   • " + c.value).join("")],
-    ["📖", "Materia o tema", $("#materia").value.trim()],
-    ["🎓", "Nivel", $("#nivel").value],
-    ["📅", "Fecha", $("#fecha").value],
-    ["💬", "Con mis palabras", $("#detalles").value.trim()],
+    ["📚", T("Servicio", "Service"), radios.find(r => r.checked).closest("label").textContent.trim()],
+    ["✅", T("Necesito", "I need"), marcadas(grupoActivo()).map(c => "\n   • " + c.value).join("")],
+    ["📖", T("Materia o tema", "Subject or topic"), $("#materia").value.trim()],
+    ["🎓", T("Nivel", "Level"), $("#nivel").value],
+    ["📅", T("Fecha", "Date (day/month/year)"), $("#fecha").value],
+    ["💬", T("Con mis palabras", "In my own words"), $("#detalles").value.trim()],
+    ["🌐", "Language", T("", "English")],
   ].filter(f => f[2]);
-  const saludo = `👋 ¡Hola! Soy ${$("#nombre").value.trim()} y quiero información sobre una tutoría.`;
+  const saludo = T(`👋 ¡Hola! Soy ${$("#nombre").value.trim()} y quiero información sobre una tutoría.`, `👋 Hi! I am ${$("#nombre").value.trim()} and I would like information about tutoring.`);
   const texto = saludo + "\n\n" + filas.map(([e, t, c]) => `${e} *${t}:*${c[0] === "\n" ? "" : " "}${c}`).join("\n");
   $("#mensaje").replaceChildren(saludo + "\n", ...filas.flatMap(([e, t, c]) => {
     const b = document.createElement("b"); b.textContent = t + ":";
@@ -95,12 +96,12 @@ $("#form").addEventListener("submit", e => {
   }));
   mensaje = texto;
   $("#wa").href = waLink(texto);
-  $("#copiar").textContent = "Copiar mensaje";
+  $("#copiar").textContent = T("Copiar mensaje", "Copy message");
   $("#salida").hidden = false;
   $("#salida").scrollIntoView({ block: "nearest" });
 });
 $("#copiar").onclick = async () => {
-  try { await navigator.clipboard.writeText(mensaje); $("#copiar").textContent = "Copiado"; }
-  catch { getSelection().selectAllChildren($("#mensaje")); $("#copiar").textContent = "Texto seleccionado, cópialo"; }
+  try { await navigator.clipboard.writeText(mensaje); $("#copiar").textContent = T("Copiado", "Copied"); }
+  catch { getSelection().selectAllChildren($("#mensaje")); $("#copiar").textContent = T("Texto seleccionado, cópialo", "Text selected, copy it"); }
 };
-$("#hablar").href = waLink("👋 ¡Hola! Quiero información sobre una tutoría.");
+$("#hablar").href = waLink(T("👋 ¡Hola! Quiero información sobre una tutoría.", "👋 Hi! I would like information about tutoring."));
