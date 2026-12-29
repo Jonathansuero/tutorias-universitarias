@@ -49,3 +49,33 @@ footer h3{margin:0;font-size:1.5rem}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}
 nav{display:none;position:absolute;top:76px;left:0;right:0;background:#0a0a0a;flex-direction:column;padding:20px 4vw}nav.active{display:flex}
 #menuToggle{display:block}.navbar .outline-y{display:none}form{grid-template-columns:1fr}}
+/* --- Ampliación: navegación, páginas internas, tema claro --- */
+:root{--texto:#fff;--input:#0a0a0a}
+html[data-tema="claro"]{--bg:#f7f7f5;--card:#fff;--line:#e2e2da;--mut:#555f6e;--texto:#141414;--input:#fff}
+html[data-tema="claro"] body{color:var(--texto)}
+html[data-tema="claro"] .brand,html[data-tema="claro"] nav a,html[data-tema="claro"] .pill,html[data-tema="claro"] .btn{color:var(--texto)}
+html[data-tema="claro"] .navbar{background:rgba(247,247,245,.94)}
+html[data-tema="claro"] .hero-card,html[data-tema="claro"] details{background:var(--card)}
+html[data-tema="claro"] input,html[data-tema="claro"] select,html[data-tema="claro"] textarea{background:var(--input);color:var(--texto);border-color:#cfcfc4}
+html[data-tema="claro"] .grid ul{color:#333}
+nav a.activo{color:var(--y);border-bottom:3px solid var(--y);padding-bottom:4px}
+.nav-acciones{display:flex;gap:10px;align-items:center}
+.btn.mini{padding:9px 18px;font-size:.92rem}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.buscador{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.buscador input{flex:1;min-width:240px;font-size:1.05rem;padding:15px 18px;border-radius:999px}
+.cotizador{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:28px}
+.cotizador label{margin-bottom:18px}
+.cotizador input[type=range]{width:100%;accent-color:var(--g);padding:0;border:0}
+.check{display:flex!important;grid-template-columns:none;align-items:center;gap:10px}
+.check input{width:20px;height:20px;accent-color:var(--g)}
+.precio{font-family:"Baloo 2";font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;color:var(--g);margin:8px 0}
+.progreso{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.progreso span{border:2px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--mut);font-weight:700;font-size:.9rem}
+.progreso span.hecho{border-color:var(--g);color:var(--g)}
+.pie-links a{color:var(--mut)}
+#detalleServicio{margin-top:26px}
+#detalleServicio ul{color:var(--mut);line-height:1.9}
+@media(max-width:900px){.cotizador{grid-template-columns:1fr}.nav-acciones .outline-y{display:none}}

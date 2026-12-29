@@ -5,20 +5,15 @@
 <link rel="icon" href="assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css"></head>
-<body>
-<header class="navbar">
-<a class="brand" href="#"><img src="assets/logo.svg" width="48" height="48" alt="Logo Tutorías Universitarias"><span>Tutorías <strong class="y">Universitarias</strong></span></a>
-<nav id="navLinks"><a href="#servicios">Servicios</a><a href="#materias">Materias</a><a href="#proceso">Metodología</a><a href="#faq">Preguntas</a><a href="#solicitud">Contacto</a></nav>
-<a class="btn outline-y" href="#solicitud">Solicitar información</a>
-<button id="menuToggle" aria-label="Abrir menú">☰</button>
-</header>
+<body data-pagina="inicio">
+
 <main>
 <section class="hero">
 <div>
 <span class="badge"><i class="dot g-bg"></i> Asesoría y desarrollo académico universitario</span>
 <h1>Expertos en <span class="y">tareas</span>, <span class="b">prácticas</span>, <span class="r">exámenes</span>, <span class="g">tesis</span> y monográficos.</h1>
 <p>En <strong>Tutorías Universitarias</strong> acompañamos a estudiantes de grado y postgrado en todo tipo de trabajo universitario, con rigor metodológico, originalidad y entrega puntual.</p>
-<div class="row"><a class="btn solid-g" href="#solicitud">Solicitar cotización</a><a class="btn outline-b" href="#servicios">Ver servicios</a></div>
+<div class="row"><a class="btn solid-g" href="cotizador.html">Cotizar mi trabajo</a><a class="btn outline-b" href="servicios.html">Ver servicios</a></div>
 </div>
 <div class="hero-card"><img src="assets/logo.svg" alt="Logo Tutorías Universitarias"><h3>Tutorías Universitarias</h3><p>Grado · Postgrado · Maestría</p></div>
 </section>
@@ -47,27 +42,15 @@
 <article><span class="num g-bg">3</span><h3>Desarrollo y revisión</h3><p>Trabajamos siguiendo las rúbricas e indicaciones de tu docente.</p></article>
 <article><span class="num r-bg">4</span><h3>Entrega puntual</h3><p>Recibes tu trabajo listo, con total confidencialidad.</p></article>
 </div></section>
-<section><h2>Ponte a prueba<span class="y">!</span></h2><p class="sub">Quiz rápido con retroalimentación inmediata.</p>
+<section><h2>Ponte a prueba<span class="y">!</span></h2><p class="sub">Quiz rápido con retroalimentación inmediata. Más en <a href="ejemplos.html">Ejemplos</a>.</p>
 <article class="card"><p id="quizQ"></p><div class="pills" id="quizOpts"></div><p id="quizMsg"></p>
 <button class="btn outline-b" id="quizNext">Siguiente</button> <span id="quizScore"></span></article></section>
 <section id="faq"><h2>Preguntas frecuentes<span class="b">?</span></h2><div id="faqList"></div></section>
-<section id="solicitud"><h2>Solicita tu trabajo<span class="r">.</span></h2>
-<p class="sub">Completa el formulario y te contactamos. También puedes enviarlo por WhatsApp.</p>
-<form id="form" class="card">
-<label>Nombre<input name="nombre" required></label>
-<label>Contacto (WhatsApp o correo)<input name="contacto" required></label>
-<label>Tipo de trabajo<select name="servicio" id="fServicio"></select></label>
-<label>Materia<input name="materia" id="fMateria" required placeholder="Toca una materia arriba o escribe aquí"></label>
-<label>Nivel<select name="nivel"><option>Universitario</option><option>Postgrado</option><option>Maestría</option><option>Secundaria</option><option>Otro</option></select></label>
-<label>Urgencia<select name="urgencia"><option>Normal (más de 48 horas)</option><option>Prioritaria (24 a 48 horas)</option><option>Urgente (hoy / menos de 24 horas)</option></select></label>
-<label>Fecha de entrega<input type="date" name="fecha"></label>
-<label>Descripción<textarea name="descripcion" rows="4" required placeholder="Cuéntanos qué necesitas: cantidad, formato, rúbrica..."></textarea></label>
-<div class="row"><button class="btn solid-g" type="submit">Enviar solicitud</button>
-<button class="btn outline-g" type="button" id="btnWhats">Enviar por WhatsApp</button></div>
-<p id="formMsg"></p></form></section>
+<section class="reveal"><h2>¿Listo para empezar<span class="r">?</span></h2>
+<p class="sub">Cotiza en segundos, explora materias o envía tu solicitud con código de seguimiento.</p>
+<div class="row"><a class="btn solid-g" href="solicitud.html">Enviar solicitud</a>
+<a class="btn outline-y" href="cotizador.html">Abrir cotizador</a>
+<a class="btn outline-b" href="seguimiento.html">Seguir mi solicitud</a></div></section>
 </main>
-<footer><img src="assets/logo.svg" width="56" alt="">
-<div><h3>Tutorías Universitarias<span class="r">.</span></h3>
-<p><span class="y">Tareas</span> · <span class="b">Prácticas</span> · <span class="g">Exámenes</span> · <span class="r">Tesis</span> · <span class="y">Monográficos</span> — todo tipo de trabajo universitario.</p>
-<p>© <span id="year"></span> Tutorías Universitarias</p></div></footer>
-<script src="js/app.js"></script></body></html>
+<footer></footer>
+<script src="js/datos.js"></script><script src="js/comun.js"></script><script src="js/app.js"></script></body></html>

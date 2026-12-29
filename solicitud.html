@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitar trabajo | Tutorías Universitarias</title>
+<meta name="description" content="Solicita tu tarea, práctica, examen, tesis o monográfico.">
+<link rel="icon" href="assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"></head>
+<body data-pagina="solicitud">
+<main>
+<section id="solicitud"><h2>Solicita tu trabajo<span class="r">.</span></h2>
+<p class="sub">Completa el formulario: recibes un código de seguimiento y un resumen listo para WhatsApp.</p>
+<form id="form" class="card" novalidate>
+<label>Nombre<input name="nombre" required minlength="2" placeholder="Tu nombre"></label>
+<label>Contacto (WhatsApp o correo)<input name="contacto" required placeholder="Ej.: 809-000-0000"></label>
+<label>Tipo de trabajo<select name="servicio" id="fServicio"></select></label>
+<label>Materia<input name="materia" id="fMateria" required placeholder="Ej.: Cálculo, Derecho…"></label>
+<label>Nivel<select name="nivel"><option>Universitario</option><option>Postgrado</option><option>Maestría</option><option>Secundaria</option><option>Otro</option></select></label>
+<label>Urgencia<select name="urgencia"><option>Normal (más de 48 horas)</option><option>Prioritaria (24 a 48 horas)</option><option>Urgente (hoy / menos de 24 horas)</option></select></label>
+<label>Fecha de entrega<input type="date" name="fecha"></label>
+<label>Estimado del cotizador<input name="estimado" id="fEstimado" readonly placeholder="Opcional: usa el cotizador"></label>
+<label>Descripción<textarea name="descripcion" rows="4" required minlength="10" placeholder="Cuéntanos qué necesitas: cantidad, formato, rúbrica…"></textarea></label>
+<div class="row"><button class="btn solid-g" type="submit">Enviar solicitud</button>
+<button class="btn outline-g" type="button" id="btnWhats">Enviar por WhatsApp</button></div>
+<p id="formMsg" role="status"></p></form></section>
+</main>
+<footer></footer>
+<script src="js/datos.js"></script><script src="js/comun.js"></script>
+<script src="js/solicitud.js"></script></body></html>
