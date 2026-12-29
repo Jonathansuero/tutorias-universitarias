@@ -1,20 +1,29 @@
-# Tutorías Universitarias
+# Tutorías Universitarias — versión final fusionada
 
-Página de [tutoriasuniversitarias.com](https://tutoriasuniversitarias.com). HTML, CSS y JavaScript, sin dependencias.
-Se publica igual que TramitaFácil RD: un contenedor detrás de nginx-proxy, que pone el dominio y el HTTPS.
+Página interactiva (HTML, CSS, JS y Python) de expertos en tareas, prácticas,
+exámenes, tesis, monográficos y todo tipo de trabajo universitario.
 
-| Archivo | Qué es |
-|---|---|
-| `index.html` | Textos de la página |
-| `css/styles.css` | Colores y diseño |
-| `js/app.js` | WhatsApp, materias, quiz y formulario |
-| `nginx.conf` | Servidor y redirecciones de las direcciones anteriores |
-| `tools/instalar_docker.sh` | Instalador para el VPS |
+## Cómo correrla
 
-## Instalar en el VPS (como root)
-
-```
-curl -fsSL https://raw.githubusercontent.com/Jonathansuero/tutorias-universitarias/main/tools/instalar_docker.sh | bash -s -- --reemplazar
+```bash
+python app.py
 ```
 
-Apaga la web anterior sin borrarla. Después: `tutorias actualizar`, `tutorias revertir`, `tutorias logs`.
+Abre http://localhost:8000 — solo usa la librería estándar de Python, sin instalar nada.
+El formulario guarda las solicitudes en `solicitudes.json` (POST /api/solicitudes).
+
+También puedes abrir `index.html` directo en el navegador; en ese caso usa el
+botón de WhatsApp para enviar la solicitud.
+
+## Antes de publicar
+
+Edita `WHATSAPP_NUMBER` en `js/app.js` con tu número real
+(código de país + número, sin + ni espacios).
+
+## Estructura
+
+- `index.html` — hero, confianza, servicios, materias, metodología, quiz, FAQ, solicitud y footer
+- `css/styles.css` — fondo negro, colores amarillo/azul/verde/rojo del logo, pastillas con borde de color
+- `js/app.js` — servicios, materias, quiz, FAQ, formulario y envío por WhatsApp
+- `app.py` — servidor Python (librería estándar) + API de solicitudes
+- `assets/logo.svg` / `assets/logo-original.jpg` — logo
