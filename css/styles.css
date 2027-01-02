@@ -336,3 +336,11 @@ footer li a:hover{color:var(--texto);text-decoration:underline}
 @media(min-width:1100px){.grid>.ancha{grid-column:1/-1}}
 .servicios label:nth-child(7){grid-column:1/-1}
 .aviso{margin-top:22px;font-size:.95rem;color:var(--mut)}
+
+/* --- Respuestas directas GEO --- */
+.geo{margin-top:var(--aire)}
+.geo .respuesta-directa{max-width:72ch;font-size:1.125rem;line-height:1.65;color:var(--texto)}
+.geo .faq{margin-top:22px}
+.geo .enlaces-geo{margin-top:20px;max-width:72ch}
+.geo .enlaces-geo a{font-weight:700}
+.actualizado{margin-top:14px;color:var(--mut);font-size:.95rem}

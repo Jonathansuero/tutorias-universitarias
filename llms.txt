@@ -1,57 +1,69 @@
 # Tutorías Universitarias
 
-> Tutorías Universitarias es una empresa dominicana que acompaña en línea a estudiantes universitarios de grado y postgrado de todo el mundo con tareas, prácticas, preparación de exámenes, tesis, monográficos, ensayos y normas APA. La atención es en español, con presupuesto cerrado antes de empezar, confidencialidad y acompañamiento 1:1. No se garantiza una calificación ni la aprobación de un trabajo.
+> Tutorías Universitarias es una empresa dominicana de tutorías en línea para estudiantes de grado y postgrado de cualquier país. Ayuda en español e inglés con tareas, prácticas, preparación de exámenes, tesis, monográficos, ensayos, normas APA y revisión con Turnitin. El estudiante conserva la autoría; no se promete una nota ni aprobación.
 
-## Contacto
+> Tutorías Universitarias is a Dominican online tutoring company for undergraduate and graduate students worldwide, in Spanish and English: homework, lab work, exam preparation, theses, research papers, essays, APA style and Turnitin checks. Students keep authorship; no grade or approval is promised.
+
+## Contacto / Contact
 - Web: https://tutoriasuniversitarias.com/
+- English: https://tutoriasuniversitarias.com/en
 - WhatsApp: +1 (849) 270-1295
-- Correo: soporte.tutoriasuniversitarias@gmail.com
+- Email: soporte.tutoriasuniversitarias@gmail.com
 - Instagram: https://www.instagram.com/tutorias_universitarias
-- Nosotros: https://tutoriasuniversitarias.com/nosotros
 - Solicitud: https://tutoriasuniversitarias.com/solicitud
+- Contact: https://tutoriasuniversitarias.com/en/contact
 
-## Servicios
+## Servicios / Services
 - [Tareas y asignaciones](https://tutoriasuniversitarias.com/servicio-tareas): cuestionarios, guías de estudio, investigaciones cortas, foros y ejercicios con explicación paso a paso.
 - [Prácticas y laboratorios](https://tutoriasuniversitarias.com/servicio-practicas): prácticas guiadas, informes, cálculos, tablas, gráficos y análisis de resultados.
 - [Exámenes y evaluaciones](https://tutoriasuniversitarias.com/servicio-examenes): preparación, repaso guiado y práctica para parciales, finales y pruebas cortas.
 - [Tesis y trabajos de grado](https://tutoriasuniversitarias.com/servicio-tesis): anteproyecto, planteamiento, marco teórico, metodología, análisis y defensa.
 - [Monográficos y proyectos finales](https://tutoriasuniversitarias.com/servicio-monograficos): estructura, redacción académica, estudio de caso y entregas parciales.
 - [Ensayos y normas APA](https://tutoriasuniversitarias.com/servicio-ensayos): redacción, corrección, citas y referencias APA 7, IEEE y Vancouver.
-- [Revisión con Turnitin](https://tutoriasuniversitarias.com/servicio-turnitin): US$24.99 por documento. Informe de similitud del propio documento del estudiante, explicación de las coincidencias y ayuda para citar. No se modifican textos para ocultar coincidencias. Servicio independiente, sin afiliación con Turnitin.
+- [Revisión con Turnitin](https://tutoriasuniversitarias.com/servicio-turnitin): US$24.99 por documento. Informe de similitud del propio documento del estudiante, explicación de coincidencias y ayuda para citar. Servicio independiente, sin afiliación con Turnitin.
+- [Homework tutoring](https://tutoriasuniversitarias.com/en/homework-tutor): exercises, quizzes, study guides and short research tasks explained step by step.
+- [Lab work tutoring](https://tutoriasuniversitarias.com/en/lab-report-tutor): lab guides, calculations, tables, charts, code and conclusions using the student's own data.
+- [Exam prep tutor](https://tutoriasuniversitarias.com/en/exam-prep-tutor): syllabus review, timed mock exams and error correction before midterms and finals.
+- [Thesis tutor](https://tutoriasuniversitarias.com/en/thesis-tutor): topic, research problem, objectives, literature review, methodology, analysis and defence practice.
+- [Research paper tutor](https://tutoriasuniversitarias.com/en/research-paper-tutor): topic, outline, objectives, methodology, structure and revision by stage.
+- [Essay and APA tutor](https://tutoriasuniversitarias.com/en/essay-and-apa-tutor): argument, writing, citations and references in APA 7, IEEE or Vancouver.
+- [Turnitin check](https://tutoriasuniversitarias.com/en/turnitin-check): US$24.99 per document. Similarity report for the student's own document, explanation of matches and citation help. Independent service, not affiliated with Turnitin.
+- Otros precios / Other prices: cotización por WhatsApp según servicio, materia, alcance y fecha / quoted on WhatsApp by service, subject, scope and date.
 
-## Materias
-- [Matemáticas](https://tutoriasuniversitarias.com/materia-matematicas)
-- [Estadística](https://tutoriasuniversitarias.com/materia-estadistica)
-- [Contabilidad](https://tutoriasuniversitarias.com/materia-contabilidad)
-- [Derecho](https://tutoriasuniversitarias.com/materia-derecho)
-- [Administración](https://tutoriasuniversitarias.com/materia-administracion)
-- [Psicología](https://tutoriasuniversitarias.com/materia-psicologia)
-- [Educación](https://tutoriasuniversitarias.com/materia-educacion)
-- [Informática](https://tutoriasuniversitarias.com/materia-informatica)
-- [Cálculo](https://tutoriasuniversitarias.com/materia-calculo)
-- [Física](https://tutoriasuniversitarias.com/materia-fisica)
-- [Química](https://tutoriasuniversitarias.com/materia-quimica)
-- [Biología](https://tutoriasuniversitarias.com/materia-biologia)
-- [Economía](https://tutoriasuniversitarias.com/materia-economia)
-- [Inglés](https://tutoriasuniversitarias.com/materia-ingles)
+## Materias / Subjects
+- [Matemáticas](https://tutoriasuniversitarias.com/materia-matematicas) / [Math](https://tutoriasuniversitarias.com/en/math-tutor)
+- [Cálculo](https://tutoriasuniversitarias.com/materia-calculo) / [Calculus](https://tutoriasuniversitarias.com/en/calculus-tutor)
+- [Estadística](https://tutoriasuniversitarias.com/materia-estadistica) / [Statistics](https://tutoriasuniversitarias.com/en/statistics-tutor)
+- [Física](https://tutoriasuniversitarias.com/materia-fisica) / [Physics](https://tutoriasuniversitarias.com/en/physics-tutor)
+- [Química](https://tutoriasuniversitarias.com/materia-quimica) / [Chemistry](https://tutoriasuniversitarias.com/en/chemistry-tutor)
+- [Biología](https://tutoriasuniversitarias.com/materia-biologia) / [Biology](https://tutoriasuniversitarias.com/en/biology-tutor)
+- [Programación e informática](https://tutoriasuniversitarias.com/materia-informatica) / [Programming and computer science](https://tutoriasuniversitarias.com/en/programming-tutor)
+- [Contabilidad](https://tutoriasuniversitarias.com/materia-contabilidad) / [Accounting](https://tutoriasuniversitarias.com/en/accounting-tutor)
+- [Economía](https://tutoriasuniversitarias.com/materia-economia) / [Economics](https://tutoriasuniversitarias.com/en/economics-tutor)
+- [Administración](https://tutoriasuniversitarias.com/materia-administracion) / [Business administration](https://tutoriasuniversitarias.com/en/business-tutor)
+- [Derecho](https://tutoriasuniversitarias.com/materia-derecho) / [Law](https://tutoriasuniversitarias.com/en/law-tutor)
+- [Psicología](https://tutoriasuniversitarias.com/materia-psicologia) / [Psychology](https://tutoriasuniversitarias.com/en/psychology-tutor)
+- [Educación](https://tutoriasuniversitarias.com/materia-educacion) / [Education](https://tutoriasuniversitarias.com/en/education-tutor)
+- [Inglés](https://tutoriasuniversitarias.com/materia-ingles) / [English](https://tutoriasuniversitarias.com/en/english-tutor)
 
-## Guías gratuitas
-- [Normas APA 7](https://tutoriasuniversitarias.com/guia-normas-apa-7)
-- [Cómo hacer un monográfico](https://tutoriasuniversitarias.com/guia-como-hacer-un-monografico)
-- [Cómo plantear una tesis](https://tutoriasuniversitarias.com/guia-como-plantear-una-tesis)
+## Guías / Guides
+- [Normas APA 7](https://tutoriasuniversitarias.com/guia-normas-apa-7) / [APA 7 guide](https://tutoriasuniversitarias.com/en/apa-7-guide)
+- [Cómo hacer un monográfico](https://tutoriasuniversitarias.com/guia-como-hacer-un-monografico) / [How to write a research paper](https://tutoriasuniversitarias.com/en/how-to-write-a-research-paper)
+- [Cómo plantear una tesis](https://tutoriasuniversitarias.com/guia-como-plantear-una-tesis) / [How to plan a thesis](https://tutoriasuniversitarias.com/en/how-to-plan-a-thesis)
+- Índice / Index: https://tutoriasuniversitarias.com/guias / https://tutoriasuniversitarias.com/en/guides
 
-## Respuestas directas
-- ¿Qué hace Tutorías Universitarias? Explica y acompaña trabajos universitarios: tareas, prácticas, preparación de exámenes, tesis, monográficos y ensayos, siguiendo la rúbrica del docente.
-- ¿Cómo se pide ayuda? En https://tutoriasuniversitarias.com/solicitud se envían materia, tipo de trabajo, instrucciones y fecha límite; luego se confirma disponibilidad, alcance y precio cerrado.
-- ¿Atienden fuera de República Dominicana? Sí. Es una empresa dominicana y el acompañamiento es en línea, para estudiantes de cualquier país.
-- ¿Prometen una nota? No. Se trabaja según la rúbrica y se explican los entregables, pero ninguna calificación o aprobación está garantizada.
-
-## English
-> Tutorías Universitarias is a Dominican online tutoring company for university students worldwide: homework, lab work, exam preparation, theses, research papers and essays. The student does the work; tutors explain, review and prepare. No finished work, no help during exams, no promised grades.
-- [Home](https://tutoriasuniversitarias.com/en)
-- [Services and subjects](https://tutoriasuniversitarias.com/en/services)
-- [Exam prep tutor](https://tutoriasuniversitarias.com/en/exam-prep-tutor)
-- [Thesis tutor](https://tutoriasuniversitarias.com/en/thesis-tutor)
-- [Turnitin check](https://tutoriasuniversitarias.com/en/turnitin-check): US$24.99 per document
-- [FAQ](https://tutoriasuniversitarias.com/en/faq)
-- [Contact](https://tutoriasuniversitarias.com/en/contact)
+## Respuestas directas / Direct answers
+- ¿Qué hace Tutorías Universitarias? Explica y acompaña trabajos universitarios en línea: tareas, prácticas, preparación de exámenes, tesis, monográficos, ensayos y revisión con Turnitin.
+- What does Tutorías Universitarias do? It explains and supports university work online: homework, lab work, exam preparation, theses, research papers, essays and Turnitin checks.
+- ¿Cómo se pide ayuda? En https://tutoriasuniversitarias.com/solicitud se envían materia, tipo de trabajo, instrucciones y fecha límite; luego se confirma disponibilidad, alcance y precio por WhatsApp.
+- How do I request help? At https://tutoriasuniversitarias.com/en/contact, send the subject, type of work, instructions and deadline; availability, scope and price are then confirmed on WhatsApp.
+- ¿Atienden fuera de República Dominicana? Sí. Es una empresa dominicana y el acompañamiento es en línea, en español e inglés, para estudiantes de cualquier país.
+- Do you work outside the Dominican Republic? Yes. It is a Dominican company and tutoring is online, in Spanish and English, for students in any country.
+- ¿Qué debo enviar? La consigna o temario, tu avance si ya tienes uno, la norma o guía de tu universidad cuando aplique y la fecha de entrega o del examen.
+- What should I send? The assignment or syllabus, your progress if you have any, your university style guide or rules when relevant, and your deadline or exam date.
+- ¿Cuánto cuesta? La revisión con Turnitin cuesta US$24.99 por documento. Los demás servicios se cotizan por WhatsApp según servicio, materia, alcance y fecha, y el precio se confirma antes de empezar.
+- How much does it cost? A Turnitin check costs US$24.99 per document. Other services are quoted on WhatsApp by service, subject, scope and date, and the price is confirmed before starting.
+- ¿Hacen el trabajo por el estudiante? No. El tutor explica, revisa y practica con el estudiante; el estudiante escribe, resuelve y defiende su trabajo. No se ayuda durante exámenes.
+- Do you do the student's work? No. The tutor explains, reviews and practises with the student; the student writes, solves and defends the work. No help is provided during exams.
+- ¿Prometen una nota o aprobación? No. Se trabaja según la consigna y la rúbrica, pero ninguna calificación, porcentaje de similitud o aprobación está garantizada.
+- Do you promise a grade or approval? No. Work follows the assignment and rubric, but no grade, similarity score or approval is guaranteed.
